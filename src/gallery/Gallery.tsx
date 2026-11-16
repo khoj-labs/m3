@@ -77,7 +77,7 @@ export default function Gallery() {
         <AppBar position="sticky" color="container" elevated={y > 8}>
           <AppBarLeading className="gap-3">
             <a href="https://khojlabs.com" target="_blank" rel="noreferrer" aria-label="Khoj Labs" className="rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-              <img src={`${import.meta.env.BASE_URL}khojlabs.png`} alt="" className="size-10 rounded-lg" />
+              <img src="https://res.cloudinary.com/ujyfil6v/image/upload/v1794861666/favicon.svg" alt="" className="size-10 rounded-lg" />
             </a>
             <Separator orientation="vertical" className="min-h-full" />
             <span aria-hidden className="grid size-10 place-items-center rounded-full bg-md-primary-container text-md-on-primary-container">
