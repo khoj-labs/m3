@@ -1,29 +1,9 @@
-import { cva, type VariantProps } from "class-variance-authority"
+import type { VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { CheckIcon, XIcon } from "lucide-react"
 import * as React from "react"
-
-const stepperVariants = cva("flex", {
-  variants: {
-    orientation: {
-      horizontal: "flex-row items-start",
-      vertical: "flex-col",
-    },
-  },
-  defaultVariants: { orientation: "horizontal" },
-})
-
-type StepDef = {
-  label: string
-  completed?: boolean
-  /** Rendered under the active step in vertical orientation. */
-  content?: React.ReactNode
-  description?: string
-  error?: boolean
-  optional?: boolean
-}
-
-type StepStatus = "complete" | "active" | "error" | "upcoming"
+import type { StepDef, StepStatus } from "@/components/ui/stepper.types"
+import { stepperVariants } from "@/components/ui/stepper.variants"
 
 function StepIndicator({ status, index }: { index: number; status: StepStatus }) {
   return (
