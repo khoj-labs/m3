@@ -24,6 +24,10 @@ export default tseslint.config(
     rules: {
       // Only utils/logger.ts may touch the console; everything else uses Logger.
       'no-console': 'error',
+      // No line over 120 characters. URLs and strings may run long.
+      'max-len': ['error', { code: 120, ignoreUrls: true, ignoreStrings: true, ignoreTemplateLiterals: true, ignoreRegExpLiterals: true }],
+      // About 100 lines per file, not counting blank lines and comments. Split a file that grows past it.
+      'max-lines': ['error', { max: 100, skipBlankLines: true, skipComments: true }],
       // Props/type members: required first, then optional; each block alphabetical.
       '@typescript-eslint/member-ordering': ['error', {
         interfaces: { memberTypes: 'never', optionalityOrder: 'required-first', order: 'alphabetically-case-insensitive' },
