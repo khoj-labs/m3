@@ -8,6 +8,7 @@ import EmptyState from "../common/EmptyState"
 import ListPage from "../common/ListPage"
 import { isApiError } from "../utils/errorCodes"
 import http from "../utils/http"
+import { UNREACHABLE_BASE_URL } from "./HttpSection"
 import Snippet from "./Snippet"
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
@@ -37,7 +38,7 @@ export function ListPageSection() {
       <Row label="Each button fetches through the http client (the spinner is the isLoading state)">
         <Button onClick={() => load("/demo/connections.json")}>Fetch connections</Button>
         <Button variant="secondary" onClick={() => load("/demo/empty.json")}>Fetch empty list</Button>
-        <Button variant="destructive" onClick={() => load("http://localhost:1/connections")}>Simulate failure</Button>
+        <Button variant="destructive" onClick={() => load(`${UNREACHABLE_BASE_URL}/connections`)}>Simulate failure</Button>
       </Row>
       <div className="rounded-xl border border-border p-4">
         <ListPage

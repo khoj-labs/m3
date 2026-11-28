@@ -11,6 +11,9 @@ import http from "../utils/http"
 import Snippet from "./Snippet"
 import { Field, Pre, json } from "./UtilSectionParts"
 
+// Nothing listens on port 1, so requests to it fail fast with a network error.
+export const UNREACHABLE_BASE_URL = "http://localhost:1"
+
 export function HttpSection() {
   const [url, setUrl] = useState("/demo/connections.json")
   const [response, setResponse] = useState("")
@@ -32,7 +35,7 @@ export function HttpSection() {
       <Row label="Presets">
         <Button variant="outline" size="sm" onClick={() => setUrl("/demo/connections.json")}>Success</Button>
         <Button variant="outline" size="sm" onClick={() => setUrl("/demo/empty.json")}>Empty list</Button>
-        <Button variant="outline" size="sm" onClick={() => setUrl("http://localhost:1/x")}>Network failure</Button>
+        <Button variant="outline" size="sm" onClick={() => setUrl(`${UNREACHABLE_BASE_URL}/x`)}>Network failure</Button>
       </Row>
       <div className="grid items-end gap-4 sm:grid-cols-[1fr_auto]">
         <Field id="ht-url" label="GET URL">
