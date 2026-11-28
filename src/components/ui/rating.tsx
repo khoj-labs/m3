@@ -1,32 +1,7 @@
-import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { StarIcon } from "lucide-react"
 import * as React from "react"
-
-const ratingVariants = cva("inline-flex items-center gap-0.5 text-md-primary", {
-  variants: {
-    size: {
-      sm: "[&_svg]:size-4",
-      default: "[&_svg]:size-6",
-      lg: "[&_svg]:size-8",
-    },
-  },
-  defaultVariants: { size: "default" },
-})
-
-type RatingProps = Omit<React.ComponentProps<"div">, "onChange" | "defaultValue"> &
-  VariantProps<typeof ratingVariants> & {
-    defaultValue?: number
-    disabled?: boolean
-    emptyIcon?: React.ReactNode
-    icon?: React.ReactNode
-    max?: number
-    onValueChange?: (value: number) => void
-    /** 1 = whole stars, 0.5 = half stars */
-    precision?: 1 | 0.5
-    readOnly?: boolean
-    value?: number | null
-  }
+import { ratingVariants, type RatingProps } from "@/components/ui/rating.types"
 
 /**
  * Star rating. Keyboard accessible: arrow keys change value, Home/End jump to min/max.
@@ -111,7 +86,11 @@ function Rating({
             key={i}
             data-slot="rating-item"
             onMouseMove={interactive ? (e) => setHover(valueFromPointer(e, i)) : undefined}
-            onClick={interactive ? (e) => commit(valueFromPointer(e, i) === value ? 0 : valueFromPointer(e, i)) : undefined}
+            onClick={
+              interactive
+                ? (e) => commit(valueFromPointer(e, i) === value ? 0 : valueFromPointer(e, i))
+                : undefined
+            }
             className={cn(
               "relative inline-flex transition-transform duration-(--motion-duration-short) ease-emphasized",
               interactive && "cursor-pointer hover:scale-110"
