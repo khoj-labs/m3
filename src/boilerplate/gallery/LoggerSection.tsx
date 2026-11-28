@@ -5,8 +5,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Typography } from "@/components/ui/typography"
 import { Section, Row } from "@/gallery/Section"
 import { Logger, onLog, setLogUserId, type Level, type LogEntry } from "../utils/logger"
+import { Field } from "./GalleryField"
 import Snippet from "./Snippet"
-import { Field, Pre, json } from "./UtilSectionParts"
+import { Pre, prettyJson } from "./UtilSectionParts"
 
 export function LoggerSection() {
   const [entries, setEntries] = useState<LogEntry[]>([])
@@ -43,7 +44,7 @@ export function LoggerSection() {
       <Typography variant="caption" tone="muted">
         Entries below come from onLog(); the same entry is also written to the browser console.
       </Typography>
-      <Pre>{entries.length ? json(entries) : "No entries yet. Press Log."}</Pre>
+      <Pre>{entries.length ? prettyJson(entries) : "No entries yet. Press Log."}</Pre>
       <Snippet code={`Logger.error("API-404: Not found", error)   // code first, details second
 setLogUserId(user.id)                       // attribute later logs to a user
 const stop = onLog(({ logObject, args }) => sendToSentry(logObject, args))`} />

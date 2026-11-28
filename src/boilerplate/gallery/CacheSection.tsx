@@ -7,8 +7,9 @@ import { Typography } from "@/components/ui/typography"
 import { Section, Row } from "@/gallery/Section"
 import { remove, retrieve, retrieveJson, save, saveJson } from "../utils/cache"
 import { CacheKeys, type CacheKey } from "../utils/constants"
+import { Field } from "./GalleryField"
 import Snippet from "./Snippet"
-import { Field, Pre, json } from "./UtilSectionParts"
+import { Pre, prettyJson } from "./UtilSectionParts"
 
 export function CacheSection() {
   const [cacheKey, setCacheKey] = useState<CacheKey>(CacheKeys.orgId)
@@ -18,7 +19,7 @@ export function CacheSection() {
 
   const cacheAction = (run: () => unknown) => {
     const result = run()
-    setCacheResult(result === undefined ? "ok" : json(result))
+    setCacheResult(result === undefined ? "ok" : prettyJson(result))
     setTick((t) => t + 1)
   }
 

@@ -8,8 +8,9 @@ import { baseUrl } from "../utils/apiUrls"
 import apiUrls from "../utils/apiUrls"
 import { isApiError } from "../utils/errorCodes"
 import http from "../utils/http"
+import { Field } from "./GalleryField"
 import Snippet from "./Snippet"
-import { Field, Pre, json } from "./UtilSectionParts"
+import { Pre, prettyJson } from "./UtilSectionParts"
 
 // Nothing listens on port 1, so requests to it fail fast with a network error.
 export const UNREACHABLE_BASE_URL = "http://localhost:1"
@@ -21,10 +22,10 @@ export function HttpSection() {
 
   async function send() {
     setSending(true)
-    try { setResponse(json(await http.get(url))) }
+    try { setResponse(prettyJson(await http.get(url))) }
     catch (error) {
       setResponse(isApiError(error)
-        ? json({ code: error.code, message: error.message, name: error.name, status: error.status })
+        ? prettyJson({ code: error.code, message: error.message, name: error.name, status: error.status })
         : String(error))
     }
     finally { setSending(false) }

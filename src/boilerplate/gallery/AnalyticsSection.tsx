@@ -7,8 +7,9 @@ import { Switch } from "@/components/ui/switch"
 import { Section, Row } from "@/gallery/Section"
 import { configureAnalytics, identifyUser, init, reset, trackEvents, trackPageView } from "../utils/analytics"
 import { Events, type AnalyticsAdapter, type EventName } from "../utils/analytics.types"
+import { Field } from "./GalleryField"
 import Snippet from "./Snippet"
-import { Field, Pre, json } from "./UtilSectionParts"
+import { Pre, prettyJson } from "./UtilSectionParts"
 
 type AnalyticsCall = { name: string; payload?: unknown }
 
@@ -75,7 +76,7 @@ export function AnalyticsSection() {
         </Button>
         <Button variant="outline" onClick={reset}>reset</Button>
       </Row>
-      <Pre>{calls.length ? json(calls) : "No calls recorded yet."}</Pre>
+      <Pre>{calls.length ? prettyJson(calls) : "No calls recorded yet."}</Pre>
       <Snippet code={`configureAnalytics({ adapters: [posthogAdapter] })  // enabled outside dev by default
 init()
 identifyUser({ userId: user.id, set: { plan: "pro" } })
