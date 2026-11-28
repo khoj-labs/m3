@@ -24,7 +24,12 @@ export default function UserSettings({ user, items }: { items: NavItem[]; user?:
         <TooltipContent>Open settings</TooltipContent>
       </Tooltip>
       <DropdownMenuContent align="end" className="min-w-48">
-        {user?.name ? <><DropdownMenuGroup><DropdownMenuLabel>{user.name}</DropdownMenuLabel></DropdownMenuGroup><DropdownMenuSeparator /></> : null}
+        {user?.name ? (
+          <>
+            <DropdownMenuGroup><DropdownMenuLabel>{user.name}</DropdownMenuLabel></DropdownMenuGroup>
+            <DropdownMenuSeparator />
+          </>
+        ) : null}
         {items.map(({ name, Icon, to }) => (
           <DropdownMenuItem key={name} render={<Link to={to} />}>
             <Icon />{name}

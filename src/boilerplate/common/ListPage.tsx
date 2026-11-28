@@ -18,7 +18,16 @@ type Props<T> = {
 }
 
 /** PageHeader + loading / empty / list states. */
-export default function ListPage<T>({ title, Icon, createLink, list, isLoading, renderItem = String, getKey = (_, i) => String(i), emptyState }: Props<T>) {
+export default function ListPage<T>({
+  title,
+  Icon,
+  createLink,
+  list,
+  isLoading,
+  renderItem = String,
+  getKey = (_, i) => String(i),
+  emptyState,
+}: Props<T>) {
   return (
     <div className="flex flex-col gap-4">
       <PageHeader title={title} Icon={Icon} createLink={createLink} />
