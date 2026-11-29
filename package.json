@@ -13,7 +13,8 @@
     "check:theme": "node scripts/check-theme.mjs",
     "registry:build": "node scripts/build-registry.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:registry": "node scripts/build-registry.mjs --check"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

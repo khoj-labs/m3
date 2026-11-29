@@ -1,28 +1,54 @@
 // Generates registry.json for the shadcn CLI, then `shadcn build` turns it into public/r/*.json.
 //
-//   npm run registry:build                                    # items point at https://m3.khojlabs.com/r
-//   M3_REGISTRY_URL=http://localhost:4173/r npm run registry:build   # for a local install test
+//   npm run registry:build                                         # items point at https://m3.khojlabs.com/r
+//   M3_REGISTRY_URL=http://localhost:4199/r npm run registry:build  # for a local install test
+//   npm run check:registry                                         # validate only; writes nothing
 //
-// Nothing here is edited by hand: the theme item is read from src/theme.css and src/index.css, and each
-// item's npm and registry dependencies are read from its imports. Add an item by adding a line to ITEMS.
+// Nothing here is edited by hand. Items are discovered from the folders below, the theme item is read from
+// src/theme.css + src/index.css, and each item's npm, registry and env dependencies are read from its source.
 import { execFileSync } from 'node:child_process'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
 
+const CHECK = process.argv.includes('--check')
 const BASE = (process.env.M3_REGISTRY_URL ?? 'https://m3.khojlabs.com/r').replace(/\/$/, '')
 const THEME = 'theme'
-
-// name → source file. Type and install target follow from the path.
-const ITEMS = {
-  fab: 'src/components/ui/fab.tsx',
-  spinner: 'src/boilerplate/common/Spinner.tsx',
-}
+const ALL = 'all'
+const UI = 'src/components/ui'
+const BOILERPLATE = ['common', 'config', 'layouts', 'pages', 'utils'].map((d) => `src/boilerplate/${d}`)
+const PEER = new Set(['react', 'react-dom'])
 
 // shadcn's own components; installed from the consumer's style, never shipped by m3.
 const eslintSrc = readFileSync('eslint.config.js', 'utf8')
-const cliGenerated = new Set([...eslintSrc.match(/const cliGenerated = \[([\s\S]*?)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]))
-const PEER = new Set(['react', 'react-dom'])
+const cliGenerated = new Set(
+  [...eslintSrc.match(/const cliGenerated = \[([\s\S]*?)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1])
+)
+const errors = []
 
-// ── CSS parsing ───────────────────────────────────────────────────────────────
+// ── Discovery ─────────────────────────────────────────────────────────────────
+// A helper file (list.variants.ts, analytics.types.ts) ships inside the item of the file it is named after.
+const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
+const stem = (file) => path.basename(file).replace(/\.tsx?$/, '')
+const ownerStem = (file) => stem(file).replace(/\.(types|variants)$/, '')
+
+const items = new Map() // name → { files: [], ui, lib }
+const itemOfFile = new Map() // path without extension → item name
+function register(dir, ui) {
+  const files = readdirSync(dir).filter((f) => /\.tsx?$/.test(f)).map((f) => `${dir}/${f}`)
+  for (const file of files) {
+    if (ui && cliGenerated.has(stem(file))) continue
+    const name = kebab(ownerStem(file))
+    if (items.has(name) && !items.get(name).files[0].startsWith(dir)) errors.push(`item name "${name}" is used twice`)
+    const item = items.get(name) ?? { files: [], ui, lib: dir.endsWith('/utils') || dir.endsWith('/config') }
+    item.files.push(file)
+    items.set(name, item)
+    itemOfFile.set(file.replace(/\.tsx?$/, ''), name)
+  }
+}
+register(UI, true)
+BOILERPLATE.forEach((d) => register(d, false))
+
+// ── CSS parsing (theme item) ──────────────────────────────────────────────────
 const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '')
 
 /** Top-level blocks as [prelude, body] pairs, matching braces. */
@@ -46,6 +72,8 @@ function decls(body) {
   return Object.fromEntries([...flat.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]))
 }
 
+const pkgName = (spec) => spec.split('/').slice(0, spec.startsWith('@') ? 2 : 1).join('/')
+
 function themeItem() {
   const theme = stripComments(readFileSync('src/theme.css', 'utf8'))
   const index = stripComments(readFileSync('src/index.css', 'utf8'))
@@ -59,8 +87,11 @@ function themeItem() {
   // The shadcn mapping (--primary: var(--md-primary) …) must also sit in .dark, or the consumer's own .dark
   // values for --primary etc. would win over it.
   const mapping = Object.fromEntries(Object.entries(light).filter(([, v]) => /^var\(--md-/.test(v)))
+  const inline = blocks(index).find(([p]) => p === '@theme inline')?.[1] ?? ''
+  if (!Object.keys(dark).length || !Object.keys(mapping).length || !inline) {
+    errors.push('theme: could not find the dark block, the shadcn mapping or @theme inline')
+  }
   const strip = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k.slice(2), v]))
-  const [, inline] = blocks(index).find(([p]) => p === '@theme inline')
   const imports = [...theme.matchAll(/@import\s+["']([^"']+)["']/g)].map((m) => m[1])
   return {
     name: THEME,
@@ -78,41 +109,71 @@ function themeItem() {
   }
 }
 
-// ── Imports → dependencies ─────────────────────────────────────────────────────
-const pkgName = (spec) => spec.split('/').slice(0, spec.startsWith('@') ? 2 : 1).join('/')
-const itemByFile = Object.fromEntries(Object.entries(ITEMS).map(([name, file]) => [file.replace(/\.tsx?$/, ''), name]))
+// ── Source → dependencies ─────────────────────────────────────────────────────
+const envExample = existsSync('.env.example')
+  ? Object.fromEntries([...readFileSync('.env.example', 'utf8').matchAll(/^(\w+)=(.*)$/gm)].map((m) => [m[1], m[2]]))
+  : {}
 
-function sourceItem(name, file) {
-  const src = readFileSync(file, 'utf8')
-  const specs = [...src.matchAll(/^import\s[^'"]*["']([^"']+)["']/gm)].map((m) => m[1])
-  const dependencies = new Set(), registryDependencies = new Set([`${BASE}/${THEME}.json`])
-  for (const spec of specs) {
-    if (spec === '@/lib/utils') registryDependencies.add('utils')
-    else if (spec.startsWith('@/components/ui/') && cliGenerated.has(spec.split('/').pop())) {
-      registryDependencies.add(spec.split('/').pop())
-    } else if (spec.startsWith('@/')) {
-      const own = itemByFile[spec.replace('@/', 'src/')]
-      if (!own) throw new Error(`${file}: imports ${spec}, which is not a registry item. Add it to ITEMS.`)
-      registryDependencies.add(`${BASE}/${own}.json`)
-    } else if (!spec.startsWith('.') && !PEER.has(pkgName(spec))) dependencies.add(pkgName(spec))
+/** The item a project-local import points at, or undefined. */
+function localItem(spec, from) {
+  const abs = spec.startsWith('@/') ? spec.replace('@/', 'src/') : path.join(path.dirname(from), spec)
+  return itemOfFile.get(abs.replace(/\.tsx?$/, ''))
+}
+
+function sourceItem(name, { files, ui, lib }) {
+  const dependencies = new Set(), envVars = {}
+  const registryDependencies = new Set([`${BASE}/${THEME}.json`])
+  for (const file of files) {
+    const src = readFileSync(file, 'utf8')
+    for (const [, spec] of src.matchAll(/^(?:import|export)\s[^'"]*?from\s+["']([^"']+)["']/gm)) {
+      const shadcn = spec.startsWith('@/components/ui/') && cliGenerated.has(spec.split('/').pop())
+      if (spec === '@/lib/utils') registryDependencies.add('utils')
+      else if (shadcn) registryDependencies.add(spec.split('/').pop())
+      else if (spec.startsWith('@/') || spec.startsWith('.')) {
+        const own = localItem(spec, file)
+        if (!own) errors.push(`${file}: imports ${spec}, which is not in the registry`)
+        else if (own !== name) registryDependencies.add(`${BASE}/${own}.json`)
+      } else if (!PEER.has(pkgName(spec))) dependencies.add(pkgName(spec))
+    }
+    for (const [, key] of src.matchAll(/import\.meta\.env\.(VITE_\w+)/g)) envVars[key] = envExample[key] ?? ''
   }
-  const ui = file.startsWith('src/components/ui/')
   // Boilerplate keeps its folder so its @/boilerplate/... imports resolve in the consumer's project too.
-  const entry = ui ? { path: file, type: 'registry:ui' } : { path: file, type: 'registry:file', target: `~/${file}` }
+  const entry = (file) => (ui ? { path: file, type: 'registry:ui' } : { path: file, type: 'registry:file', target: `~/${file}` })
   return {
     name,
-    type: ui ? 'registry:ui' : 'registry:component',
+    type: ui ? 'registry:ui' : lib ? 'registry:lib' : 'registry:component',
     dependencies: [...dependencies].sort(),
     registryDependencies: [...registryDependencies],
-    files: [entry],
+    ...(Object.keys(envVars).length && { envVars }),
+    files: files.map(entry),
   }
 }
 
+const sourceItems = [...items].sort(([a], [b]) => a.localeCompare(b)).map(([n, i]) => sourceItem(n, i))
 const registry = {
   $schema: 'https://ui.shadcn.com/schema/registry.json',
   name: 'm3',
   homepage: 'https://m3.khojlabs.com',
-  items: [themeItem(), ...Object.entries(ITEMS).map(([n, f]) => sourceItem(n, f))],
+  items: [
+    themeItem(),
+    {
+      name: ALL,
+      type: 'registry:item',
+      title: 'Everything in m3',
+      description: 'The theme, every m3 component and the whole boilerplate.',
+      registryDependencies: [`${BASE}/${THEME}.json`, ...sourceItems.map((i) => `${BASE}/${i.name}.json`)],
+    },
+    ...sourceItems,
+  ],
 }
-writeFileSync('registry.json', `${JSON.stringify(registry, null, 2)}\n`)
-execFileSync('npx', ['shadcn', 'build'], { stdio: 'inherit' })
+
+if (errors.length) {
+  console.error(`✗ registry\n${errors.map((e) => `  ${e}`).join('\n')}`)
+  process.exit(1)
+}
+if (CHECK) {
+  console.log(`✓ registry: ${sourceItems.length} items + theme + all, every import resolves`)
+} else {
+  writeFileSync('registry.json', `${JSON.stringify(registry, null, 2)}\n`)
+  execFileSync('npx', ['shadcn', 'build'], { stdio: 'inherit' })
+}
