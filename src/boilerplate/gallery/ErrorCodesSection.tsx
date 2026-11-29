@@ -1,10 +1,10 @@
 import { useState } from "react"
+import { ApiError, ErrorCodes, errorCodeFromStatus } from "@/boilerplate/utils/errorCodes"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Typography } from "@/components/ui/typography"
 import { Section, Row } from "@/gallery/Section"
-import { ApiError, ErrorCodes, errorCodeFromStatus } from "../utils/errorCodes"
 import Snippet from "./Snippet"
 
 export function ErrorCodesSection() {

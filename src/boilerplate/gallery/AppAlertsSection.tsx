@@ -1,10 +1,10 @@
 import { useState } from "react"
+import { useAppAlerts, type AppAlert } from "@/boilerplate/common/AppAlerts"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Typography } from "@/components/ui/typography"
 import { Section } from "@/gallery/Section"
-import { useAppAlerts, type AppAlert } from "../common/AppAlerts"
 import { Field } from "./GalleryField"
 import Snippet from "./Snippet"
 

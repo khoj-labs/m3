@@ -1,9 +1,9 @@
 import { useState } from "react"
+import ErrorBoundary from "@/boilerplate/common/ErrorBoundary"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Typography } from "@/components/ui/typography"
 import { Section, Row } from "@/gallery/Section"
-import ErrorBoundary from "../common/ErrorBoundary"
 import Snippet from "./Snippet"
 
 function Bomb(): React.ReactNode {

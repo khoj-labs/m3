@@ -1,7 +1,7 @@
-import { cn } from "cn"
 import { StarIcon } from "lucide-react"
 import * as React from "react"
 import { ratingVariants, type RatingProps } from "@/components/ui/rating.types"
+import { cn } from "@/lib/utils"
 
 /**
  * Star rating. Keyboard accessible: arrow keys change value, Home/End jump to min/max.

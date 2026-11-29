@@ -1,11 +1,11 @@
 import { AnchorIcon, CableIcon, HouseIcon, InboxIcon, LogOutIcon, SearchIcon, SettingsIcon } from "lucide-react"
 import { useState } from "react"
 import { Route, Routes } from "react-router-dom"
+import PageHeader from "@/boilerplate/common/PageHeader"
+import AppShell from "@/boilerplate/layouts/AppShell"
+import SideNav, { SideNavCtx } from "@/boilerplate/layouts/SideNav"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Typography } from "@/components/ui/typography"
-import PageHeader from "../common/PageHeader"
-import AppShell from "../layouts/AppShell"
-import SideNav, { SideNavCtx } from "../layouts/SideNav"
 import PrivateRouteEmbed, { base } from "./PrivateRouteEmbed"
 
 /**

@@ -1,6 +1,6 @@
+import PageNotFound from "@/boilerplate/pages/PageNotFound"
 import { Typography } from "@/components/ui/typography"
 import { Section } from "@/gallery/Section"
-import PageNotFound from "../pages/PageNotFound"
 import Snippet from "./Snippet"
 
 export function PrivateRouteSection() {

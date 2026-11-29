@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom"
+import type { NavItem } from "@/boilerplate/config/nav"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import type { NavItem } from "../config/nav"
 
 export type AppUser = { name?: string; picture?: string }
 

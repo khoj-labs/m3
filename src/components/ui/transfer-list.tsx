@@ -1,10 +1,10 @@
-import { cn } from "cn"
 import { ChevronRightIcon, ChevronLeftIcon, ChevronsRightIcon, ChevronsLeftIcon } from "lucide-react"
 import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Paper } from "@/components/ui/paper"
 import type { TransferItem, TransferListProps } from "@/components/ui/transfer-list.types"
+import { cn } from "@/lib/utils"
 
 function TransferList({
   className,

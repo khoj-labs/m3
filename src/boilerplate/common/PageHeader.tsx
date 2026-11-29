@@ -1,8 +1,8 @@
-import { cn } from "cn"
 import type { LucideIcon } from "lucide-react"
 import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Typography } from "@/components/ui/typography"
+import { cn } from "@/lib/utils"
 import BreadcrumbsNavigation, { type TBreadcrumb } from "./BreadcrumbsNavigation"
 
 type Props = {

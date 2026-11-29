@@ -1,8 +1,8 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react"
 import { toast } from "sonner"
+import { ErrorCodes } from "@/boilerplate/utils/errorCodes"
+import { Logger } from "@/boilerplate/utils/logger"
 import { Toaster } from "@/components/ui/sonner"
-import { ErrorCodes } from "../utils/errorCodes"
-import { Logger } from "../utils/logger"
 
 export type AppAlert = {
   message: string;

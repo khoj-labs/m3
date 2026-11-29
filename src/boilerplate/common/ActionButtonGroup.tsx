@@ -1,4 +1,4 @@
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
 /** Right-aligned row of action buttons. */
 export default function ActionButtonGroup({ className, ...props }: React.ComponentProps<"div">) {

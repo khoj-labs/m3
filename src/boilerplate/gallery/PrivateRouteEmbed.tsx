@@ -1,9 +1,9 @@
 import { useState } from "react"
 import { Route, Routes, useNavigate } from "react-router-dom"
+import PrivateRoute from "@/boilerplate/common/PrivateRoute"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
-import PrivateRoute from "../common/PrivateRoute"
 
 export const base = "/boilerplate/embed"
 

@@ -1,9 +1,9 @@
 import type { VariantProps } from "class-variance-authority"
-import { cn } from "cn"
 import { PlusIcon } from "lucide-react"
 import * as React from "react"
 import { Fab } from "@/components/ui/fab"
 import { actionsVariants } from "@/components/ui/speed-dial.variants"
+import { cn } from "@/lib/utils"
 
 type SpeedDialAction = { icon: React.ReactNode; key: string; label: string; onSelect?: () => void }
 

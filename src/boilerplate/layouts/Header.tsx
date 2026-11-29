@@ -1,5 +1,5 @@
+import type { NavItem } from "@/boilerplate/config/nav"
 import { AppBar, AppBarActions, AppBarTitle } from "@/components/ui/app-bar"
-import type { NavItem } from "../config/nav"
 import { useSideNav } from "./SideNav"
 import UserSettings, { type AppUser } from "./UserSettings"
 

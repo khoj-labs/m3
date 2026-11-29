@@ -1,6 +1,6 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
 const fabVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-2 font-medium whitespace-nowrap shadow-elevation-3 transition-[box-shadow,background-color,transform] duration-(--motion-duration-short) ease-standard outline-none select-none hover:shadow-elevation-2 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-6",

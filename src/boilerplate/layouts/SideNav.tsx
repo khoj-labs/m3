@@ -1,10 +1,10 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { createContext, useContext } from "react"
 import { NavLink } from "react-router-dom"
+import type { NavItem } from "@/boilerplate/config/nav"
 import { Button } from "@/components/ui/button"
 import { List, ListItem, ListItemIcon } from "@/components/ui/list"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import type { NavItem } from "../config/nav"
 
 type SideNavState = { isFullNav: boolean; setIsFullNav: (v: boolean) => void }
 export const SideNavCtx = createContext<SideNavState>({ isFullNav: false, setIsFullNav: () => {} })
