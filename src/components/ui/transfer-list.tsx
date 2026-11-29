@@ -1,3 +1,4 @@
+/** Two checkbox lists with move buttons between them. Use when users pick a subset from a set of options. */
 import { ChevronRightIcon, ChevronLeftIcon, ChevronsRightIcon, ChevronsLeftIcon } from "lucide-react"
 import * as React from "react"
 import { Button } from "@/components/ui/button"

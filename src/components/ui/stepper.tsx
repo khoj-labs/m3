@@ -1,3 +1,4 @@
+/** Numbered step progress, horizontal or vertical. Use when a task is split into ordered steps (wizard, checkout). */
 import type { VariantProps } from "class-variance-authority"
 import { CheckIcon, XIcon } from "lucide-react"
 import * as React from "react"

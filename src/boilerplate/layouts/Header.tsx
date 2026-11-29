@@ -1,3 +1,4 @@
+/** Fixed top bar with title and user menu. Use when composing a custom shell; AppShell already includes it. */
 import type { NavItem } from "@/boilerplate/config/nav"
 import { AppBar, AppBarActions, AppBarTitle } from "@/components/ui/app-bar"
 import { useSideNav } from "./SideNav"

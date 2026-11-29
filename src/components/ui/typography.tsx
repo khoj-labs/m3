@@ -1,3 +1,4 @@
+/** Text in the M3 type scale with tone and alignment. Use when rendering headings or body text. */
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"

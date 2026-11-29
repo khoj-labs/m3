@@ -1,3 +1,4 @@
+/** Star rating input with half-star precision. Use when users score something from 1 to N. */
 import { StarIcon } from "lucide-react"
 import * as React from "react"
 import { ratingVariants, type RatingProps } from "@/components/ui/rating.types"

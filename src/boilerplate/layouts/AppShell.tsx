@@ -1,3 +1,4 @@
+/** Signed-in layout: header, collapsible side nav, content. Use when building the main layout route of an app. */
 import { useMemo, useState, type ReactNode } from "react"
 import { Outlet } from "react-router-dom"
 import type { NavItem } from "@/boilerplate/config/nav"

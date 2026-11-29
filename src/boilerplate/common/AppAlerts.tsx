@@ -1,3 +1,4 @@
+/** Toast provider plus useAppAlerts().addAlert. Use when any part of the app must show a transient notification. */
 import { createContext, useContext, useMemo, type ReactNode } from "react"
 import { toast } from "sonner"
 import { ErrorCodes } from "@/boilerplate/utils/errorCodes"

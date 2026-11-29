@@ -1,3 +1,4 @@
+/** Spinning loader, inline or centred on the page. Use when content is loading. */
 import { cva, type VariantProps } from "class-variance-authority"
 import { Loader2Icon } from "lucide-react"
 import { cn } from "@/lib/utils"

@@ -1,3 +1,4 @@
+/** FAB that fans out into labelled action buttons. Use when one floating button must offer a few actions. */
 import type { VariantProps } from "class-variance-authority"
 import { PlusIcon } from "lucide-react"
 import * as React from "react"

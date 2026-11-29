@@ -1,3 +1,4 @@
+/** Error codes, ApiError and status-to-code helpers. Use when logging errors or handling failed API calls. */
 /**
  * Stable, greppable error codes. Pass them as the first argument to Logger so a log
  * line can be traced to a cause without parsing messages. Add your own groups

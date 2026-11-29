@@ -1,3 +1,4 @@
+/** Collapsible side nav of router links. Use when composing a custom shell; AppShell already includes it. */
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { createContext, useContext } from "react"
 import { NavLink } from "react-router-dom"

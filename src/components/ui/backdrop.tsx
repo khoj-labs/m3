@@ -1,3 +1,4 @@
+/** Full-screen scrim that fades in and out. Use when blocking the page during loading or behind a custom overlay. */
 import { cva, type VariantProps } from "class-variance-authority"
 import * as React from "react"
 import { cn } from "@/lib/utils"

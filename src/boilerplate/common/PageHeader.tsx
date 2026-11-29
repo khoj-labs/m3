@@ -1,3 +1,4 @@
+/** Page title row with icon, subtitle, breadcrumbs and Create button. Use when starting a page inside the shell. */
 import type { LucideIcon } from "lucide-react"
 import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"

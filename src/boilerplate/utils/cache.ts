@@ -1,3 +1,4 @@
+/** Typed localStorage helpers that never throw. Use when persisting small values such as a token or a preference. */
 import { type CacheKey } from "./constants"
 import { ErrorCodes } from "./errorCodes"
 import { Logger } from "./logger"

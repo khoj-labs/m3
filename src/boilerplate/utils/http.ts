@@ -1,3 +1,4 @@
+/** fetch wrapper with base URL, bearer token, timeout and ApiError. Use when calling a JSON REST API. */
 import { retrieve } from "./cache"
 import { CacheKeys } from "./constants"
 import { ApiError, fallbackMessage } from "./errorCodes"

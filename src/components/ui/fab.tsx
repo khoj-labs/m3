@@ -1,3 +1,4 @@
+/** Floating action button, icon-only or extended with a label. Use when a screen has one primary action. */
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"

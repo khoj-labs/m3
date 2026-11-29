@@ -1,3 +1,4 @@
+/** Logo bar, centred content and footer. Use when building signed-out pages such as login or marketing. */
 import type { ReactNode } from "react"
 import { AppBar, AppBarLeading } from "@/components/ui/app-bar"
 

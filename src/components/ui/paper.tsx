@@ -1,3 +1,4 @@
+/** Plain surface with tonal elevation, outlined or filled. Use when content needs a container but not a Card. */
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"

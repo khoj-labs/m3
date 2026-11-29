@@ -1,3 +1,4 @@
+/** Avatar button with a dropdown of user links. Use when the header needs an account menu (settings, logout). */
 import { Link } from "react-router-dom"
 import type { NavItem } from "@/boilerplate/config/nav"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
