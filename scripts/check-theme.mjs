@@ -39,7 +39,7 @@ const seeds = ['primary', 'secondary', 'tertiary', 'error', 'neutral'].map((r) =
 const typefaces = ['sans', 'heading', 'mono'].map((r) => `--typeface-${r}`)
 const shapes = ['xs', 'sm', 'md', 'lg', 'xl', 'full'].map((r) => `--shape-${r}`)
 const easings = ['standard', 'emphasized', 'accelerate'].map((r) => `--motion-easing-${r}`)
-const durations = ['short', 'medium', 'long'].map((r) => `--motion-duration-${r}`)
+const durations = [...['short', 'medium', 'long'].map((r) => `--motion-duration-${r}`), '--motion-stagger']
 const elevations = [0, 1, 2, 3].map((r) => `--elevation-${r}`)
 const layout = ['appbar-height', 'sidebar-width', 'sidebar-width-collapsed'].map((r) => `--layout-${r}`)
 

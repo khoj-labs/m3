@@ -55,7 +55,7 @@ Colors in `oklch()`, `#hex` and `rgb()` are checked. Other formats (for example 
 | Seed hues | `--hue-primary`, `--hue-secondary`, `--hue-tertiary`, `--hue-error`, `--hue-neutral` | oklch hue angle, 0 to 360. `--hue-neutral` tints the surfaces and outlines. |
 | Typography | `--typeface-sans`, `--typeface-heading`, `--typeface-mono` | Font stacks. `--typeface-heading` may reference `var(--typeface-sans)`. |
 | Shape | `--shape-xs`, `--shape-sm`, `--shape-md`, `--shape-lg`, `--shape-xl`, `--shape-full` | Border radii. `--shape-full` makes pills. |
-| Motion | `--motion-easing-standard`, `--motion-easing-emphasized`, `--motion-easing-accelerate`, `--motion-duration-short`, `--motion-duration-medium`, `--motion-duration-long` | Used by every transition. |
+| Motion | `--motion-easing-standard`, `--motion-easing-emphasized`, `--motion-easing-accelerate`, `--motion-duration-short`, `--motion-duration-medium`, `--motion-duration-long`, `--motion-stagger` | Used by every transition; `--motion-stagger` is the delay between items that animate in sequence (Speed Dial). |
 | Elevation | `--elevation-0` ... `--elevation-3` | Box shadows built from `--md-shadow`. |
 | Layout | `--layout-appbar-height`, `--layout-sidebar-width`, `--layout-sidebar-width-collapsed` | App shell sizes. |
 | Color roles | `--md-*` (table below) | The full M3 role set. Defined for light in `:root` and for dark in the media block. |

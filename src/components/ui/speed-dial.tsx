@@ -70,7 +70,7 @@ function SpeedDial({
               horizontal ? "flex-col" : "flex-row-reverse",
               open ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none scale-50 opacity-0"
             )}
-            style={{ transitionDelay: open ? `${i * 30}ms` : "0ms" }}
+            style={{ transitionDelay: open ? `calc(var(--motion-stagger) * ${i})` : "0ms" }}
           >
             <Fab
               role="menuitem"

@@ -40,6 +40,7 @@
   --motion-duration-short: 100ms;
   --motion-duration-medium: 220ms;
   --motion-duration-long: 380ms;
+  --motion-stagger: 30ms; /* delay between items that animate in sequence */
 
   /* ── Layout (app shell dimensions) ───────────────────────── */
   --layout-appbar-height: 4rem;
