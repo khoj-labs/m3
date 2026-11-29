@@ -333,7 +333,7 @@ export function buildDocs({ items, sourceItems, cliGenerated, base, errors }) {
   }
 
   // ── llms.txt and llms-full.txt, rendered from the catalog ──
-  const head = `# m3
+  const head = `# m3-web
 
 > ${catalog.summary}
 
