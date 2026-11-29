@@ -18,22 +18,25 @@ import { tabs } from "./galleryTabs"
 import { OverlaySections } from "./OverlaySections"
 import { ThemeSection, useThemePreview } from "./ThemeSection"
 import { useScrollY } from "./useScrollY"
+import { useSectionFromHash } from "./useSectionFromHash"
 
 // Lazy: the page components pull in the full lucide icon map for the PageHeader playground.
 const PageComponentsGroup = lazy(() => import("@/boilerplate/gallery/PageSections").then((m) => ({ default: m.PageComponentsGroup })))
 
-/** The active tab lives in the URL hash (#components | #page-components | #utils). */
-const tabFromHash = () => tabs.find((t) => t.value === window.location.hash.slice(1))?.value ?? tabs[0].value
+/** The URL hash is `#<tab>` (#components | #page-components | #utils), or `#<tab>/<section>` from a catalog link. */
+const hashTab = () => window.location.hash.slice(1).split("/")[0]
+const tabFromHash = () => tabs.find((t) => t.value === hashTab())?.value ?? tabs[0].value
 
 export default function Gallery() {
   const [tab, setTab] = useState(tabFromHash)
   const [theme, setTheme] = useState("")
   const y = useScrollY()
   useThemePreview(theme)
+  useSectionFromHash()
 
   useEffect(() => {
     const onHash = () => {
-      const hash = window.location.hash.slice(1)
+      const hash = hashTab()
       if (tabs.some((t) => t.value === hash)) setTab(hash)
     }
     window.addEventListener("hashchange", onHash)
