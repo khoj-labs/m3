@@ -6,11 +6,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "npm run registry:build && tsc -b && vite build",
     "lint": "oxlint && eslint",
     "lint:fix": "oxlint && eslint --fix",
     "check:gallery": "node scripts/check-gallery.mjs",
     "check:theme": "node scripts/check-theme.mjs",
+    "registry:build": "node scripts/build-registry.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "preview": "vite preview"
   },
