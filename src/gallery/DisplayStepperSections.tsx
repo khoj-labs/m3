@@ -1,4 +1,5 @@
 import { useState } from "react"
+import Snippet from "@/boilerplate/gallery/Snippet"
 import { Button } from "@/components/ui/button"
 import { Stepper } from "@/components/ui/stepper"
 import { Section, Row } from "./Section"
@@ -27,6 +28,18 @@ export function DisplayStepperSections() {
         <Button size="sm" variant="outline" onClick={() => setStep((s) => Math.max(0, s - 1))}>Back</Button>
         <Button size="sm" onClick={() => setStep((s) => Math.min(3, s + 1))}>Next</Button>
       </Row>
+      <Snippet code={`import { Stepper, type StepDef } from "@/components/ui/stepper"
+
+const steps: StepDef[] = [
+  { label: "Account", description: "Create credentials" },
+  { label: "Profile", optional: true },
+  { label: "Review", content: <ReviewForm /> }, // content shows under the active step when vertical
+]
+const [active, setActive] = useState(0)
+
+// Steps before activeStep render as complete. onStepClick makes the steps clickable.
+<Stepper steps={steps} activeStep={active} onStepClick={setActive} />
+<Stepper steps={steps} activeStep={active} orientation="vertical" />`} />
     </Section>
   )
 }

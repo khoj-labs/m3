@@ -1,4 +1,5 @@
 import { StarIcon, UserIcon } from "lucide-react"
+import Snippet from "@/boilerplate/gallery/Snippet"
 import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Paper } from "@/components/ui/paper"
@@ -24,6 +25,12 @@ export function DisplayPrimitiveSections() {
           <Typography align="center" className="w-40 border border-dashed">center</Typography>
           <Typography noWrap className="w-32">This long text is truncated with an ellipsis</Typography>
         </Row>
+        <Snippet code={`import { Typography } from "@/components/ui/typography"
+
+// variant: display | headline | title | subtitle | body | body-lg | label | caption | code
+<Typography variant="headline">Settings</Typography> // renders an <h2>
+<Typography tone="muted">Changes save automatically.</Typography>
+<Typography variant="label" render={<label htmlFor="email" />}>Email</Typography>`} />
       </Section>
 
       <Section name="paper" title="Paper">
@@ -36,6 +43,11 @@ export function DisplayPrimitiveSections() {
           <Paper shape="square" className="grid size-24 place-items-center text-sm">square</Paper>
           <Paper shape="large" className="grid size-24 place-items-center text-sm">large</Paper>
         </Row>
+        <Snippet code={`import { Paper } from "@/components/ui/paper"
+
+// elevation: 0 | 1 | 2 | 3; variant: elevated | outlined | filled; shape: square | rounded | large
+<Paper elevation={2} className="p-4">Raised surface</Paper>
+<Paper variant="outlined" shape="large" render={<section />} className="p-4">Outlined section</Paper>`} />
       </Section>
 
       <Section name="avatar" title="Avatar">

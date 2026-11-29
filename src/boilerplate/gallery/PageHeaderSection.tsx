@@ -69,6 +69,16 @@ export function PageHeaderSection() {
         <div className="mt-6 flex flex-col gap-2"><Skeleton className="h-4 w-2/3" /><Skeleton className="h-4 w-1/2" /><Skeleton className="h-4 w-3/5" /></div>
       </div>
       <Snippet code={snippet} />
+      <Snippet code={`import { InboxIcon } from "lucide-react"
+import PageHeader from "@/boilerplate/common/PageHeader"
+
+<PageHeader
+  title="Inbox"
+  Icon={InboxIcon}
+  subtitle="Messages from your team"
+  createLink="/inbox/new" // shows a "Create New" button (rename it with createLabel)
+  breadcrumbs={[{ label: "Home", href: "/" }, { label: "Inbox", href: "/inbox" }]}
+/>`} />
     </Section>
   )
 }

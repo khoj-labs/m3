@@ -1,4 +1,5 @@
 import { CopyIcon, PlusIcon, PrinterIcon, SaveIcon } from "lucide-react"
+import Snippet from "@/boilerplate/gallery/Snippet"
 import { Fab } from "@/components/ui/fab"
 import { SpeedDial } from "@/components/ui/speed-dial"
 import { Section, Row } from "./Section"
@@ -20,6 +21,12 @@ export function FabSpeedDialFormSections() {
           <Fab extended variant="tertiary" size="lg"><PlusIcon />Large extended</Fab>
           <Fab disabled aria-label="disabled"><PlusIcon /></Fab>
         </Row>
+        <Snippet code={`import { PlusIcon } from "lucide-react"
+import { Fab } from "@/components/ui/fab"
+
+// variant: primary | secondary | tertiary | surface | solid; size: sm | default | lg
+<Fab aria-label="Create" className="fixed right-4 bottom-4" onClick={create}><PlusIcon /></Fab>
+<Fab extended variant="secondary" onClick={compose}><PlusIcon />Compose</Fab>`} />
       </Section>
 
       <Section name="speed-dial" title="Speed Dial">
@@ -43,6 +50,20 @@ export function FabSpeedDialFormSections() {
             </div>
           ))}
         </Row>
+        <Snippet code={`import { CopyIcon, PrinterIcon, SaveIcon } from "lucide-react"
+import { SpeedDial } from "@/components/ui/speed-dial"
+
+// Click or focus opens it, Esc closes it. direction: up | down | left | right
+<SpeedDial
+  className="fixed right-4 bottom-4"
+  direction="up"
+  aria-label="Document actions"
+  actions={[
+    { key: "copy", icon: <CopyIcon />, label: "Copy", onSelect: copy },
+    { key: "save", icon: <SaveIcon />, label: "Save", onSelect: save },
+    { key: "print", icon: <PrinterIcon />, label: "Print", onSelect: print },
+  ]}
+/>`} />
       </Section>
     </>
   )

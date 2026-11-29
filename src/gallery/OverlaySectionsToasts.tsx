@@ -1,6 +1,7 @@
 import { Loader2Icon } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
+import Snippet from "@/boilerplate/gallery/Snippet"
 import { Backdrop } from "@/components/ui/backdrop"
 import { Button } from "@/components/ui/button"
 import { Section, Row } from "./Section"
@@ -57,6 +58,13 @@ export function OverlaySectionsToasts() {
         >
           {backdrop === "blur" && <Loader2Icon className="size-10 animate-spin text-white" />}
         </Backdrop>
+        <Snippet code={`import { Loader2Icon } from "lucide-react"
+import { Backdrop } from "@/components/ui/backdrop"
+
+// Always mounted; open fades it in. tone: scrim | dark | blur. invisible blocks clicks without dimming.
+<Backdrop open={saving} tone="blur" onClick={() => setSaving(false)}>
+  <Loader2Icon className="size-10 animate-spin text-md-primary" />
+</Backdrop>`} />
       </Section>
     </>
   )

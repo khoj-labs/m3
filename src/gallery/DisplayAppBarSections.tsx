@@ -9,6 +9,7 @@ import {
   UserIcon,
 } from "lucide-react"
 import { useState } from "react"
+import Snippet from "@/boilerplate/gallery/Snippet"
 import { AppBar, AppBarActions, AppBarLeading, AppBarTitle } from "@/components/ui/app-bar"
 import { BottomNavigation, BottomNavigationItem } from "@/components/ui/bottom-navigation"
 import { Button } from "@/components/ui/button"
@@ -38,6 +39,20 @@ export function DisplayAppBarSections() {
         <div className="overflow-hidden rounded-xl">
           <AppBar color="primary" elevated><AppBarTitle>Primary, elevated</AppBarTitle></AppBar>
         </div>
+        <Snippet code={`import { ArrowLeftIcon, SearchIcon } from "lucide-react"
+import { AppBar, AppBarActions, AppBarLeading, AppBarTitle } from "@/components/ui/app-bar"
+import { Button } from "@/components/ui/button"
+
+// variant: small | center-aligned | medium | large; color: surface | container | primary | transparent
+<AppBar position="sticky" elevated={scrolled}>
+  <AppBarLeading>
+    <Button variant="ghost" size="icon" aria-label="Back"><ArrowLeftIcon /></Button>
+  </AppBarLeading>
+  <AppBarTitle>Inbox</AppBarTitle>
+  <AppBarActions>
+    <Button variant="ghost" size="icon" aria-label="Search"><SearchIcon /></Button>
+  </AppBarActions>
+</AppBar>`} />
       </Section>
 
       <Section name="bottom-navigation" title="Bottom Navigation">
@@ -56,6 +71,17 @@ export function DisplayAppBarSections() {
             <BottomNavigationItem value="c" icon={<UserIcon />} label="Profile" showLabel={false} />
           </BottomNavigation>
         </div>
+        <Snippet code={`import { HouseIcon, InboxIcon, SearchIcon } from "lucide-react"
+import { BottomNavigation, BottomNavigationItem } from "@/components/ui/bottom-navigation"
+
+const [tab, setTab] = useState("home")
+
+// onValueChange gets the item's value (a string), not an event
+<BottomNavigation position="fixed" value={tab} onValueChange={setTab}>
+  <BottomNavigationItem value="home" icon={<HouseIcon />} label="Home" />
+  <BottomNavigationItem value="search" icon={<SearchIcon />} label="Search" />
+  <BottomNavigationItem value="inbox" icon={<InboxIcon />} label="Inbox" badge={3} />
+</BottomNavigation>`} />
       </Section>
     </>
   )

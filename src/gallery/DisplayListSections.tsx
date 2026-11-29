@@ -1,5 +1,6 @@
 import { BellIcon, ChevronsUpDownIcon, FolderIcon, HeartIcon, InboxIcon, SettingsIcon } from "lucide-react"
 import { useState } from "react"
+import Snippet from "@/boilerplate/gallery/Snippet"
 import { Button } from "@/components/ui/button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import {
@@ -62,6 +63,23 @@ export function DisplayListSections() {
             </ListItem>
           </List>
         </Paper>
+        <Snippet code={`import { InboxIcon } from "lucide-react"
+import { Link } from "react-router-dom"
+import { List, ListDivider, ListItem, ListItemIcon, ListItemText, ListItemTrailing, ListSubheader } from "@/components/ui/list"
+
+<List>
+  <ListSubheader>Mail</ListSubheader>
+  {/* render turns the row into a link or button (Base UI render prop, not asChild) */}
+  <ListItem render={<Link to="/inbox" />} selected>
+    <ListItemIcon><InboxIcon /></ListItemIcon>
+    <ListItemText primary="Inbox" secondary="24 unread" />
+    <ListItemTrailing>24</ListItemTrailing>
+  </ListItem>
+  <ListDivider />
+  <ListItem render={<button onClick={openSettings} />}>
+    <ListItemText primary="Settings" />
+  </ListItem>
+</List>`} />
       </Section>
     </>
   )

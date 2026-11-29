@@ -25,6 +25,24 @@ export function HeaderSection() {
   )
 }
 
+export function NavSection() {
+  return (
+    <Section name="nav" title="nav (NavItem)">
+      <Typography tone="muted">The shape of every navigation entry: the side nav, the header menu and the user menu all take NavItem[].</Typography>
+      <Snippet code={`import { InboxIcon, LogOutIcon, SettingsIcon } from "lucide-react"
+import type { NavItem } from "@/boilerplate/config/nav"
+
+export const navItems: NavItem[] = [
+  { Icon: InboxIcon, name: "Inbox", to: "/inbox", createLink: "/inbox/new" }, // createLink: Create button in PageHeader
+  { Icon: SettingsIcon, name: "Settings", to: "/settings" },
+]
+export const userMenu: NavItem[] = [{ Icon: LogOutIcon, name: "Logout", to: "/logout" }]
+
+<AppShell nav={navItems} userMenu={userMenu} user={user} />`} />
+    </Section>
+  )
+}
+
 export function SideNavSection() {
   return (
     <Section name="SideNav" title="SideNav">
