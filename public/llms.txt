@@ -1,4 +1,4 @@
-# m3
+# m3-web
 
 > Material Design 3 components for React, built on shadcn/ui (Base UI) and Tailwind CSS v4, with an application boilerplate. Every color, radius, font and motion value comes from one CSS file (src/theme.css), so the whole look changes by replacing that file.
 
