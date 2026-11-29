@@ -35,7 +35,9 @@ m3 is a shadcn registry. `scripts/build-registry.mjs` generates it; nothing abou
 - **Dependencies are read from imports.** Packages become npm dependencies, shadcn-generated components become shadcn dependencies, other m3 files become `@m3/...` dependencies, and `import.meta.env.VITE_*` becomes an env var (value from `.env.example`).
 - **The theme item is read from `src/theme.css` and `src/index.css`.** Consumers get the dark values under `.dark` (so their toggle works); this repo keeps the media query.
 - **Boilerplate installs at `src/boilerplate/...`** in the consumer's project, so its `@/boilerplate/...` imports keep working.
-- `npm run check:registry` fails if an m3 file imports something that is not an item. `npm run build` writes `public/r/*.json`, so the deploy serves them at `https://m3.khojlabs.com/r/<item>.json`.
+- **Every item starts with a use-when line.** Line 1 of the item's main file (the one it is named after, not its `.types`/`.variants` helper) is `/** <What it is>. Use when <situation>. */`, before the imports, at most 120 characters. `check:registry` fails without it.
+- **Every item has an example.** Its gallery `<Section name="<file name>">` holds a ``<Snippet code={`...`} />`` with typical usage, real import paths and the real props; the first static snippet in the section is the example. `check:registry` fails without it.
+- `npm run check:registry` fails if an m3 file imports something that is not an item. `npm run build` writes `public/r/*.json`, so the deploy serves them at `https://m3.khojlabs.com/r/<item>.json`. It also writes `public/llms.txt` (orientation and a catalog with one use-when line per item) and `public/llms-full.txt` (plus each item's exports, verbatim props and type blocks, cva variants and example) via `scripts/registry-docs.mjs`; both are gitignored and never edited by hand.
 - To test an install locally: `M3_REGISTRY_URL=http://localhost:4199/r npm run registry:build`, serve `public/` on that port, then in a blank `npx shadcn init -b base` app run `npx shadcn add http://localhost:4199/r/theme.json http://localhost:4199/r/<item>.json`.
 
 ## Code style (ESLint-enforced on hand-written files)
