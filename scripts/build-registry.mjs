@@ -4,11 +4,14 @@
 //   M3_REGISTRY_URL=http://localhost:4199/r npm run registry:build  # for a local install test
 //   npm run check:registry                                         # validate only; writes nothing
 //
+// It also writes public/llms.txt and public/llms-full.txt (see registry-docs.mjs).
+//
 // Nothing here is edited by hand. Items are discovered from the folders below, the theme item is read from
 // src/theme.css + src/index.css, and each item's npm, registry and env dependencies are read from its source.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { buildDocs } from './registry-docs.mjs'
 
 const CHECK = process.argv.includes('--check')
 const BASE = (process.env.M3_REGISTRY_URL ?? 'https://m3.khojlabs.com/r').replace(/\/$/, '')
@@ -167,13 +170,18 @@ const registry = {
   ],
 }
 
+// public/llms.txt + public/llms-full.txt: what each item is for, its API and an example, read from the same source.
+const docs = buildDocs({ base: BASE, cliGenerated, errors, items, sourceItems })
+
 if (errors.length) {
   console.error(`✗ registry\n${errors.map((e) => `  ${e}`).join('\n')}`)
   process.exit(1)
 }
 if (CHECK) {
-  console.log(`✓ registry: ${sourceItems.length} items + theme + all, every import resolves`)
+  console.log(`✓ registry: ${sourceItems.length} items + theme + all, every import resolves, every item has a use-when line and an example`)
 } else {
   writeFileSync('registry.json', `${JSON.stringify(registry, null, 2)}\n`)
+  writeFileSync('public/llms.txt', docs.llms)
+  writeFileSync('public/llms-full.txt', docs.llmsFull)
   execFileSync('npx', ['shadcn', 'build'], { stdio: 'inherit' })
 }
