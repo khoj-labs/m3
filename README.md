@@ -21,6 +21,32 @@ npm run dev
 
 Then open `/gallery`: every component in all variants and states, plus tabs for the boilerplate's page components and utilities.
 
+# Use m3 in your own app
+
+**Start a new app from the whole thing** (components, boilerplate, gallery):
+
+```sh
+npx degit khoj-labs/m3 my-app
+```
+
+**Or pick pieces into any shadcn app** (Base UI). Add the registry to your `components.json`:
+
+```json
+"registries": { "@m3": "https://m3.khojlabs.com/r/{name}.json" }
+```
+
+then install the theme first, followed by whatever you want:
+
+```sh
+npx shadcn init -b base
+npx shadcn add @m3/theme @m3/fab @m3/http @m3/app-shell
+npx shadcn add @m3/theme @m3/all   # everything
+```
+
+The files are copied into your project, so they are yours to edit. Each item brings what it needs: `@m3/http` brings the logger, cache and error codes; `@m3/app-shell` brings the header, side nav and `react-router-dom`. Run the same command again later to pull fixes; the CLI asks before overwriting files you changed.
+
+Put `@m3/theme` first the first time: the shadcn CLI only replaces your existing colors when a theme is the first item in the command. Dark mode uses the `.dark` class, so your theme toggle keeps working.
+
 # Overriding the theme
 
 ## Make your own theme
@@ -55,18 +81,21 @@ Every file in `src/themes` shows up in the gallery's "Preview" section automatic
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Start the dev server |
-| `npm run build` | Typecheck and build |
+| `npm run build` | Build the registry, typecheck and build |
 | `npm run typecheck` | Typecheck the app (`tsc --noEmit -p tsconfig.app.json`) |
 | `npm run lint` | oxlint (correctness) plus ESLint (ordering rules) |
 | `npm run lint:fix` | Same, applying auto-fixes (import order) |
 | `npm run check:gallery` | Fails if a component in `src/components/ui` or a component/util in `src/boilerplate` has no gallery section |
 | `npm run check:theme` | Validates `src/theme.css` and every file in `src/themes`: required variables, light and dark, contrast (`--verbose` prints every ratio) |
+| `npm run check:registry` | Fails if a component or boilerplate file imports something that is not a registry item |
+| `npm run registry:build` | Generates the registry into `public/r` (`npm run build` runs it too) |
 
 Code conventions enforced by ESLint on hand-written code (shadcn-generated files are excluded):
 
 - Props and type members: required first, then optional, each alphabetical
 - Imports: libraries, then `@/` common, then parent, then sibling; alphabetical within each group
 - No `console` outside `src/boilerplate/utils/logger.ts`; use `Logger`
+- `cn` from `@/lib/utils`; no `../` imports in `src/boilerplate`
 
 TypeScript 7 runs `tsc`. typescript-eslint doesn't support TS 7 yet, so the `typescript` package name is aliased to the TS 6 API for ESLint only (see `package.json`). Remove the alias once typescript-eslint supports it.
 

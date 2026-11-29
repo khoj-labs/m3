@@ -2,7 +2,7 @@
 
 Rules for working in the m3 codebase, for people and assistants. The short, always-on version is in [AGENTS.md](../AGENTS.md); theming is in [theming.md](theming.md).
 
-**Done means** lint, typecheck, build, `check:gallery` and `check:theme` all pass. There is no test runner; verify UI changes in the browser at `/gallery`.
+**Done means** lint, typecheck, build, `check:gallery`, `check:theme` and `check:registry` all pass. There is no test runner; verify UI changes in the browser at `/gallery`.
 
 ## Components
 
@@ -25,12 +25,25 @@ Every component is on Base UI; `radix-ui` is no longer a dependency. Two things 
 - Throw `ApiError` for HTTP failures; add error codes to `ErrorCodes` in `utils/errorCodes.ts`.
 - react-router v7 forbids nested routers. A demo that needs its own router goes in `EmbedRoutes.tsx` and is shown in an `<iframe>`.
 - No MUI, Emotion or Auth0. `PrivateRoute` is auth-agnostic on purpose.
+- Import across folders with `@/boilerplate/...`, never `../` (ESLint error). Sibling `./` imports are fine.
+
+## Registry
+
+m3 is a shadcn registry. `scripts/build-registry.mjs` generates it; nothing about it is written by hand.
+
+- **Items are discovered.** Every hand-built file in `src/components/ui` and every file in `src/boilerplate/{common,config,layouts,pages,utils}` is an item, named in kebab-case after the file (`AppShell.tsx` becomes `app-shell`). A `.types.ts` or `.variants.ts` file ships inside the item it is named after. The gallery is never shipped.
+- **Dependencies are read from imports.** Packages become npm dependencies, shadcn-generated components become shadcn dependencies, other m3 files become `@m3/...` dependencies, and `import.meta.env.VITE_*` becomes an env var (value from `.env.example`).
+- **The theme item is read from `src/theme.css` and `src/index.css`.** Consumers get the dark values under `.dark` (so their toggle works); this repo keeps the media query.
+- **Boilerplate installs at `src/boilerplate/...`** in the consumer's project, so its `@/boilerplate/...` imports keep working.
+- `npm run check:registry` fails if an m3 file imports something that is not an item. `npm run build` writes `public/r/*.json`, so the deploy serves them at `https://m3.khojlabs.com/r/<item>.json`.
+- To test an install locally: `M3_REGISTRY_URL=http://localhost:4199/r npm run registry:build`, serve `public/` on that port, then in a blank `npx shadcn init -b base` app run `npx shadcn add http://localhost:4199/r/theme.json http://localhost:4199/r/<item>.json`.
 
 ## Code style (ESLint-enforced on hand-written files)
 
 - Type and prop members: required first, then optional, each group alphabetical (case-insensitive).
 - Imports: libraries, then `@/` imports, then parent (`../`), then sibling (`./`); alphabetical within each group; no blank lines between imports. `npm run lint:fix` sorts them.
 - `erasableSyntaxOnly` is on: no `enum`, no constructor parameter properties. Use `as const` objects.
+- `cn` comes from `@/lib/utils`, never the bare `cn` package (ESLint error outside `src/lib/utils.ts`). shadcn-generated files are exempt.
 
 ## Tooling gotchas
 
@@ -41,4 +54,4 @@ Every component is on Base UI; `radix-ui` is no longer a dependency. Two things 
 
 - **New theme:** follow [theming.md](theming.md) ("Create a theme"), then `npm run check:theme -- src/themes/<name>.css`. It appears in the gallery's "Preview" section automatically.
 - **Apply a theme:** copy `src/themes/<name>.css` over `src/theme.css` (the bundled themes are `violet.css`, the default, and `ocean.css`), then run `npm run check:theme` and `npm run build`.
-- **New component or util:** follow the rules above, then run all five "done" commands.
+- **New component or util:** follow the rules above, then run all six "done" commands. It joins the registry automatically.

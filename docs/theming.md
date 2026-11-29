@@ -9,6 +9,7 @@ Everything visual comes from one CSS file. This page is the spec for it, written
 - The file has three parts, in this order: light values in `:root`, dark values in `@media (prefers-color-scheme: dark) { :root { ... } }` (color roles only), then the shadcn token mapping in a second `:root` (the same in both modes).
 - `src/index.css` turns the variables into Tailwind utilities (`bg-md-primary-container`, `shadow-elevation-2`, `ease-emphasized`, `rounded-xl`, ...). You never edit `index.css` to theme.
 - Dark mode follows the system preference. There is no `.dark` class and no toggle.
+- The registry's `@m3/theme` item is generated from this file. Apps that install it get the dark values under `.dark` instead of the media query, so their own theme toggle works.
 
 ## Create a theme
 
