@@ -4,17 +4,7 @@ import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Paper } from "@/components/ui/paper"
-
-type TransferItem = { id: string; label: string; disabled?: boolean }
-
-type TransferListProps = Omit<React.ComponentProps<"div">, "onChange" | "defaultValue"> & {
-  items: TransferItem[]
-  defaultValue?: string[]
-  onValueChange?: (value: string[]) => void
-  titles?: [string, string]
-  /** ids currently in the right-hand list */
-  value?: string[]
-}
+import type { TransferItem, TransferListProps } from "@/components/ui/transfer-list.types"
 
 function TransferList({
   className,
@@ -57,7 +47,9 @@ function TransferList({
             indeterminate={some}
             disabled={enabled.length === 0}
             onCheckedChange={() =>
-              setChecked((c) => (allChecked ? c.filter((id) => !enabled.includes(id)) : [...new Set([...c, ...enabled])]))
+              setChecked((c) =>
+                allChecked ? c.filter((id) => !enabled.includes(id)) : [...new Set([...c, ...enabled])]
+              )
             }
           />
           <div className="flex flex-col leading-tight">
@@ -76,7 +68,11 @@ function TransferList({
                   item.disabled && "pointer-events-none opacity-40"
                 )}
               >
-                <Checkbox checked={checked.includes(item.id)} disabled={item.disabled} onCheckedChange={() => toggle(item.id)} />
+                <Checkbox
+                  checked={checked.includes(item.id)}
+                  disabled={item.disabled}
+                  onCheckedChange={() => toggle(item.id)}
+                />
                 {item.label}
               </label>
             </li>
@@ -97,7 +93,8 @@ function TransferList({
         <Button variant="outline" size="icon-sm" aria-label="Move selected left" disabled={checkedRight.length === 0}
           onClick={() => setRight(right.filter((id) => !checkedRight.includes(id)))}><ChevronLeftIcon /></Button>
         <Button variant="outline" size="icon-sm" aria-label="Move all left" disabled={movable(rightItems).length === 0}
-          onClick={() => setRight(right.filter((id) => !movable(rightItems).includes(id)))}><ChevronsLeftIcon /></Button>
+          onClick={() =>
+            setRight(right.filter((id) => !movable(rightItems).includes(id)))}><ChevronsLeftIcon /></Button>
       </div>
       {panel(titles[1], rightItems, checkedRight)}
     </div>

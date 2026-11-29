@@ -1,0 +1,83 @@
+import { CableIcon, InboxIcon } from "lucide-react"
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
+import { ListItemText } from "@/components/ui/list"
+import { Row, Section } from "@/gallery/Section"
+import { useAppAlerts } from "../common/AppAlerts"
+import EmptyState from "../common/EmptyState"
+import ListPage from "../common/ListPage"
+import { isApiError } from "../utils/errorCodes"
+import http from "../utils/http"
+import { UNREACHABLE_BASE_URL } from "./HttpSection"
+import Snippet from "./Snippet"
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+type Connection = { name: string; type: string }
+
+export function ListPageSection() {
+  const { addAlert } = useAppAlerts()
+  const [list, setList] = useState<Connection[] | null>(null)
+  const [isLoading, setIsLoading] = useState(false)
+
+  async function load(url: string) {
+    setIsLoading(true)
+    setList(null)
+    try {
+      await sleep(1200) // so the spinner is visible; the request itself is instant
+      setList(await http.get<Connection[]>(url))
+    }
+    catch (error) {
+      addAlert({ message: isApiError(error) ? `${error.message} (${error.code})` : String(error), type: "error" })
+    }
+    finally { setIsLoading(false) }
+  }
+
+  return (
+    <Section name="ListPage" title="ListPage">
+      <Row label="Each button fetches through the http client (the spinner is the isLoading state)">
+        <Button onClick={() => load("/demo/connections.json")}>Fetch connections</Button>
+        <Button variant="secondary" onClick={() => load("/demo/empty.json")}>Fetch empty list</Button>
+        <Button variant="destructive" onClick={() => load(`${UNREACHABLE_BASE_URL}/connections`)}>Simulate failure</Button>
+      </Row>
+      <div className="rounded-xl border border-border p-4">
+        <ListPage
+          title="Connections"
+          Icon={CableIcon}
+          createLink="#ListPage"
+          list={list}
+          isLoading={isLoading}
+          getKey={(c) => c.name}
+          renderItem={(c) => <ListItemText primary={c.name} secondary={c.type} />}
+          emptyState={list === null ? <EmptyState title="Nothing fetched yet" description="Use a button above." /> : undefined}
+        />
+      </div>
+      <Snippet code={`<ListPage
+  title="Connections"
+  Icon={Cable}
+  createLink="/connections/new"
+  list={connections}          // null/[] shows the empty state
+  isLoading={isLoading}       // shows the spinner
+  getKey={(c) => c.name}
+  renderItem={(c) => <ListItemText primary={c.name} secondary={c.type} />}
+/>`} />
+    </Section>
+  )
+}
+
+export function EmptyStateSection() {
+  return (
+    <Section name="EmptyState" title="EmptyState">
+      <Row label="Default / with description and action / custom icon" className="items-start gap-8">
+        <EmptyState />
+        <EmptyState title="No messages" description="When someone writes to you, it shows up here." action={<Button>Compose</Button>} />
+        <EmptyState title="Inbox zero" Icon={InboxIcon} />
+      </Row>
+      <Snippet code={`<EmptyState
+  title="No messages"
+  description="When someone writes to you, it shows up here."
+  action={<Button>Compose</Button>}
+/>`} />
+    </Section>
+  )
+}

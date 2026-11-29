@@ -1,20 +1,9 @@
-import { cva, type VariantProps } from "class-variance-authority"
+import type { VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { PlusIcon } from "lucide-react"
 import * as React from "react"
 import { Fab } from "@/components/ui/fab"
-
-const actionsVariants = cva("absolute flex items-center gap-3", {
-  variants: {
-    direction: {
-      up: "bottom-full mb-3 flex-col-reverse",
-      down: "top-full mt-3 flex-col",
-      left: "right-full mr-3 flex-row-reverse",
-      right: "left-full ml-3 flex-row",
-    },
-  },
-  defaultVariants: { direction: "up" },
-})
+import { actionsVariants } from "@/components/ui/speed-dial.variants"
 
 type SpeedDialAction = { icon: React.ReactNode; key: string; label: string; onSelect?: () => void }
 

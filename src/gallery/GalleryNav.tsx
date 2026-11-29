@@ -35,7 +35,9 @@ export function GalleryNav({ tab }: { tab: string }) {
       observer?.disconnect()
       observer = new IntersectionObserver(
         (entries) => {
-          const top = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
+          const top = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
           if (top) setActive(top.target.id)
         },
         { rootMargin: "-80px 0px -65% 0px" }
@@ -68,7 +70,13 @@ export function GalleryNav({ tab }: { tab: string }) {
                   <button
                     type="button"
                     aria-expanded={expanded}
-                    onClick={() => setOpen((prev) => { const next = new Set(prev); if (!next.delete(name)) next.add(name); return next })}
+                    onClick={() =>
+                      setOpen((prev) => {
+                        const next = new Set(prev)
+                        if (!next.delete(name)) next.add(name)
+                        return next
+                      })
+                    }
                     className="flex w-full items-center gap-1 rounded-full px-4 py-2 text-left text-sm font-medium outline-none hover:bg-md-surface-container-high focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <ChevronRightIcon aria-hidden className={`size-4 transition-transform duration-(--motion-duration-short) ease-standard ${expanded ? "rotate-90" : ""}`} />
@@ -81,7 +89,15 @@ export function GalleryNav({ tab }: { tab: string }) {
                 <ListItem
                   key={id}
                   selected={active === id}
-                  render={<a href={`#${id}`} onClick={(e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }) }} />}
+                  render={
+                    <a
+                      href={`#${id}`}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
+                      }}
+                    />
+                  }
                 >
                   <ListItemText primary={title} className="[&>span]:text-sm" />
                 </ListItem>

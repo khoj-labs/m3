@@ -1,22 +1,18 @@
 import { AnchorIcon, CableIcon, HouseIcon, InboxIcon, LogOutIcon, SearchIcon, SettingsIcon } from "lucide-react"
 import { useState } from "react"
-import { Route, Routes, useNavigate } from "react-router-dom"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Label } from "@/components/ui/label"
-import { Switch } from "@/components/ui/switch"
+import { Route, Routes } from "react-router-dom"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Typography } from "@/components/ui/typography"
 import PageHeader from "../common/PageHeader"
-import PrivateRoute from "../common/PrivateRoute"
 import AppShell from "../layouts/AppShell"
 import SideNav, { SideNavCtx } from "../layouts/SideNav"
+import PrivateRouteEmbed, { base } from "./PrivateRouteEmbed"
 
 /**
  * Pages rendered inside the gallery's <iframe>s. They need their own router (react-router
  * forbids nesting) and, for fixed-position components, a real viewport.
  * URLs: /boilerplate/embed/{appshell,sidenav,privateroute}
  */
-const base = "/boilerplate/embed"
 
 const logo = <span className="font-heading text-lg font-medium">m3</span>
 const logoCollapsed = <span className="font-heading text-lg font-medium">m</span>
@@ -42,7 +38,16 @@ function AppShellEmbed() {
           />
         }
       >
-        <Route index element={<PageHeader title="Getting started" Icon={AnchorIcon} subtitle="Rendered in the main area. Try the nav and the chevron." />} />
+        <Route
+          index
+          element={
+            <PageHeader
+              title="Getting started"
+              Icon={AnchorIcon}
+              subtitle="Rendered in the main area. Try the nav and the chevron."
+            />
+          }
+        />
         <Route path="connections" element={<PageHeader title="Connections" Icon={CableIcon} />} />
         <Route path="*" element={<PageHeader title="Another page" subtitle="From the avatar menu" />} />
       </Route>
@@ -65,31 +70,13 @@ function SideNavEmbed() {
           logoCollapsed={logoCollapsed}
         />
       </SideNavCtx.Provider>
-      <Typography tone="muted" className="p-6 pl-[calc(var(--layout-sidebar-width)+1.5rem)]">Content area. The active item follows the route.</Typography>
+      <Typography
+        tone="muted"
+        className="p-6 pl-[calc(var(--layout-sidebar-width)+1.5rem)]"
+      >
+        Content area. The active item follows the route.
+      </Typography>
     </TooltipProvider>
-  )
-}
-
-function PrivateRouteEmbed() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
-  const navigate = useNavigate()
-  // Re-enter the protected route when auth state changes, like a real app would on sign-in/out.
-  // (Done in handlers, not an effect: an effect on mount races the redirect and leaves a blank page.)
-  const reenter = () => { void navigate(`${base}/privateroute/secret`, { replace: true }) }
-  return (
-    <div className="flex flex-col gap-4 p-4">
-      <div className="flex flex-wrap gap-6">
-        <Label><Switch checked={isAuthenticated} onCheckedChange={(v) => { setIsAuthenticated(v); reenter() }} /> isAuthenticated</Label>
-        <Label><Switch checked={isLoading} onCheckedChange={(v) => { setIsLoading(v); reenter() }} /> isLoading</Label>
-      </div>
-      <Routes>
-        <Route element={<PrivateRoute isAuthenticated={isAuthenticated} isLoading={isLoading} redirectTo={`${base}/privateroute/login`} />}>
-          <Route path="secret" element={<Alert><AlertTitle>Secret content</AlertTitle><AlertDescription>You are signed in.</AlertDescription></Alert>} />
-        </Route>
-        <Route path="login" element={<Alert variant="destructive"><AlertTitle>Redirected to /login</AlertTitle><AlertDescription>Not authenticated.</AlertDescription></Alert>} />
-      </Routes>
-    </div>
   )
 }
 
