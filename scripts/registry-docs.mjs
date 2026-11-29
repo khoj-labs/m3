@@ -1,10 +1,10 @@
-// Writes public/llms.txt and public/llms-full.txt for scripts/build-registry.mjs, from the same source files.
+// Builds public/llms.txt, public/llms-full.txt and public/catalog.json for scripts/build-registry.mjs, from the same source files.
 //
 // Per item it reads: the use-when line (line 1 of the item's main file, `/** <What>. Use when <situation>. */`),
 // the exports, every top-level `type X = ...` block and exported function signature (verbatim), the cva variants,
 // and the first <Snippet code={`...`} /> inside the item's <Section name="<file name>"> in the gallery.
 // Nothing is rewritten by hand, so the files cannot drift from the code.
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
 const GALLERIES = ['src/gallery', 'src/boilerplate/gallery']
@@ -179,40 +179,102 @@ function literal(src, i) {
   return null
 }
 
-/** item name → first static snippet in its gallery Section. */
-function snippets() {
+// ── Gallery: section → example and tab (the one mapping the snippets, the catalog and the gallery share) ──
+const closure = (() => {
+  const memo = new Map()
+  return (entry) => {
+    if (memo.has(entry)) return memo.get(entry)
+    const seen = new Set(), todo = [entry]
+    while (todo.length) {
+      const file = todo.pop()
+      if (seen.has(file) || !existsSync(file)) continue
+      seen.add(file)
+      for (const [, spec] of readFileSync(file, 'utf8').matchAll(/from\s+["']\.\/([^"']+)["']/g)) {
+        todo.push(`src/boilerplate/gallery/${spec}.tsx`)
+      }
+    }
+    memo.set(entry, seen)
+    return seen
+  }
+})()
+
+/** The gallery tab a file renders in: UtilSections → utils, PageSections → page-components, else components. */
+function tabOf(file) {
+  if (file.startsWith('src/gallery/')) return 'components'
+  if (closure('src/boilerplate/gallery/UtilSections.tsx').has(file)) return 'utils'
+  if (closure('src/boilerplate/gallery/PageSections.tsx').has(file)) return 'page-components'
+  return 'components'
+}
+
+/**
+ * Every gallery <Section name="..."> with its first static <Snippet code={`...`} /> and its tab.
+ * An item's gallery section is the one whose kebab-case name is the item name (AppShell → app-shell).
+ */
+export function galleryEntries() {
   const found = new Map()
   for (const dir of GALLERIES) {
     for (const f of readdirSync(dir).filter((n) => n.endsWith('.tsx'))) {
-      const src = readFileSync(`${dir}/${f}`, 'utf8')
+      const file = `${dir}/${f}`
+      const src = readFileSync(file, 'utf8')
       let section = null
       for (const m of src.matchAll(/<Section name="([^"]+)"|<\/Section>|<Snippet code=\{?\s*/g)) {
-        if (m[1]) section = m[1]
-        else if (m[0] === '</Section>') section = null
-        else if (section && !found.has(kebab(section))) {
+        if (m[1]) {
+          section = m[1]
+          if (!found.has(section)) found.set(section, { example: undefined, name: section, tab: tabOf(file) })
+        } else if (m[0] === '</Section>') section = null
+        else if (section && !found.get(section).example) {
           const code = literal(src, m.index + m[0].length)
-          if (code !== null) found.set(kebab(section), code.trim())
+          if (code !== null) found.get(section).example = code.trim()
         }
       }
     }
   }
-  return found
+  return [...found.values()]
 }
 
-// ── Rendering ───────────────────────────────────────────────────────────────────
+// ── Catalog text: the single source for llms.txt, llms-full.txt and public/catalog.json ──────────
+const NOT_MUI = "Rating, SpeedDial, TransferList, Stepper, Backdrop, Paper, AppBar, List, Fab, Typography and BottomNavigation share MUI's names, not its API. There is no `sx`, no ThemeProvider, no `styled()`. For example m3's Rating takes `onValueChange(value)` and `precision`, not MUI's `onChange(event, value)`. Read an item's props before using it."
+
+const INSTALL_NOTE = "Components land in `src/components/ui/<name>.tsx` and boilerplate in `src/boilerplate/<folder>/<File>.tsx`. The CLI also installs each item's npm packages, shadcn components and m3 dependencies. The files are yours to edit."
+
+const installSteps = (site) => [
+  "A shadcn app on Base UI: `npx shadcn init -b base`.",
+  `Add the registry to \`components.json\`: \`"registries": { "@m3": "${site}/r/{name}.json" }\`.`,
+  "The first time, install the theme with what you need: `npx shadcn add @m3/theme @m3/<item>`. Later, just `npx shadcn add @m3/<item>`.",
+  "Or everything: `npx shadcn add @m3/theme @m3/all`.",
+]
+
+const RULES = [
+  "Colors come from tokens: `bg-md-primary-container`, `text-md-on-surface`, `text-md-on-surface-variant`, `bg-md-surface-container`, `border-md-outline-variant`, `bg-md-error` (or the shadcn ones: `bg-primary`, `text-muted-foreground`, `border-border`). Never hex, rgb or Tailwind palette colors like `bg-blue-500`.",
+  "Shape, depth and motion are tokens too: `rounded-xl`, `shadow-elevation-1` to `shadow-elevation-3`, `ease-standard`, `ease-emphasized`, `duration-(--motion-duration-short)`.",
+  "Composition uses Base UI's `render` prop, not Radix `asChild`: `<Button nativeButton={false} render={<Link to=\"/x\" />}>Open</Button>`, `<ListItem render={<button />}>`.",
+  "Change callbacks receive the value, not an event: `onValueChange(value)`, `onCheckedChange(checked)`, `onOpenChange(open)`.",
+  "Dark mode is the `.dark` class on `<html>` (for example next-themes with `attribute=\"class\"`). The tokens switch by themselves; do not add `dark:` color overrides.",
+  "`cn` comes from `@/lib/utils`. Components are named exports of `@/components/ui/<name>`; boilerplate components are default exports of `@/boilerplate/<folder>/<File>`.",
+  "In apps using the boilerplate, log through `Logger` from `@/boilerplate/utils/logger` with a code from `ErrorCodes`, not `console`.",
+]
+
+/** Everything the docs, the catalog and the gallery say about the registry, from the item sources. */
 export function buildDocs({ items, sourceItems, cliGenerated, base, errors }) {
   const site = base.replace(/\/r$/, '')
-  const examples = snippets()
+  const entries = galleryEntries()
+  const sectionOf = (item) => entries.find((e) => kebab(e.name) === item)?.name
+  const linkOf = (section) => {
+    const e = entries.find((x) => x.name === section)
+    return e ? { href: `/gallery#${e.tab}/${section}`, section, tab: e.tab } : null
+  }
+
   const docs = sourceItems.map((reg) => {
     const { files, ui } = items.get(reg.name)
     const main = files.find((f) => !isHelper(f))
     const useWhen = readFileSync(main, 'utf8').split('\n')[0].match(USE_WHEN)?.[1]
     if (!useWhen) errors.push(`${main}: line 1 must be a one-line doc comment "/** <What it is>. Use when <situation>. */"`)
-    const example = examples.get(reg.name)
+    const example = entries.find((e) => kebab(e.name) === reg.name)?.example
     if (!example) errors.push(`${reg.name}: needs a <Snippet code={\`...\`} /> inside <Section name="${stem(main)}"> in ${ui ? GALLERIES[0] : GALLERIES[1]}`)
     const sources = files.map((f) => [f, readFileSync(f, 'utf8')])
     const allNames = new Set(sources.flatMap(([, s]) => exportsOf(s).map((e) => e.name)))
     const m3Deps = reg.registryDependencies.filter((d) => d.startsWith(base) && !d.endsWith('/theme.json'))
+    const shadcnDeps = reg.registryDependencies.filter((d) => !d.includes('/') && d !== 'utils')
     return {
       example,
       folder: main.split('/').at(-2),
@@ -220,7 +282,7 @@ export function buildDocs({ items, sourceItems, cliGenerated, base, errors }) {
       m3Deps: m3Deps.map((d) => `@m3/${path.basename(d, '.json')}`),
       name: reg.name,
       npmDeps: reg.dependencies,
-      shadcnDeps: reg.registryDependencies.filter((d) => !d.includes('/') && d !== 'utils'),
+      shadcnDeps,
       types: sources.flatMap(([, s]) => [...variantLines(s), ...typeBlocks(s), ...signatures(s, allNames)]),
       ui,
       useWhen: useWhen ?? '',
@@ -237,32 +299,57 @@ export function buildDocs({ items, sourceItems, cliGenerated, base, errors }) {
   }
   const line = (d) => `- [${d.name}](${base}/${d.name}.json): ${d.useWhen} Install: \`npx shadcn add @m3/${d.name}\`. Pulls in: ${pulls(d)}.`
 
+  // ── catalog.json: the structured form. The app and the gallery read this; llms.txt is rendered from it. ──
+  const sections = {}
+  for (const d of docs) {
+    const section = sectionOf(d.name)
+    if (section) sections[section] = { install: `npx shadcn add @m3/${d.name}`, m3Deps: d.m3Deps }
+  }
+  for (const name of shadcn) if (entries.some((e) => e.name === name)) sections[name] = { install: `npx shadcn add ${name}`, m3Deps: [] }
+  if (entries.some((e) => e.name === 'theme')) sections.theme = { install: 'npx shadcn add @m3/theme', m3Deps: [] }
+
+  const catalog = {
+    name: 'm3',
+    homepage: site,
+    repo: REPO,
+    summary: `Material Design 3 components for React, distributed as a shadcn registry: the shadcn/ui components (Base UI) restyled with M3 tokens, ${components.length} extra M3 components and an application boilerplate (${boilerplate.length} items: app shell, list page, route guard, http client, logger, ...). Tailwind CSS v4. \`npx shadcn add @m3/<item>\` copies the source into your project.`,
+    notMui: { body: NOT_MUI, title: 'Not Material UI.' },
+    install: installSteps(site),
+    installNote: INSTALL_NOTE,
+    rules: RULES,
+    items: [...components, ...boilerplate].map((d) => ({
+      name: d.name,
+      kind: d.ui ? 'component' : 'boilerplate',
+      useWhen: d.useWhen,
+      install: `npx shadcn add @m3/${d.name}`,
+      pulls: pulls(d),
+      m3Deps: d.m3Deps,
+      shadcnDeps: d.shadcnDeps,
+      npmDeps: d.npmDeps,
+      gallery: linkOf(sectionOf(d.name)),
+    })),
+    shadcn: shadcn.map((name) => ({ name, install: `npx shadcn add ${name}`, gallery: linkOf(name) })),
+    sections,
+  }
+
+  // ── llms.txt and llms-full.txt, rendered from the catalog ──
   const head = `# m3
 
-> Material Design 3 components for React, distributed as a shadcn registry: the shadcn/ui components (Base UI) restyled with M3 tokens, ${components.length} extra M3 components and an application boilerplate (${boilerplate.length} items: app shell, list page, route guard, http client, logger, ...). Tailwind CSS v4. \`npx shadcn add @m3/<item>\` copies the source into your project.
+> ${catalog.summary}
 
 This file is generated from the source by scripts/build-registry.mjs. [llms-full.txt](${site}/llms-full.txt) adds every item's exports, props and an example.
 
-**Not Material UI.** Rating, SpeedDial, TransferList, Stepper, Backdrop, Paper, AppBar, List, Fab, Typography and BottomNavigation share MUI's names, not its API. There is no \`sx\`, no ThemeProvider, no \`styled()\`. For example m3's Rating takes \`onValueChange(value)\` and \`precision\`, not MUI's \`onChange(event, value)\`. Read an item's props before using it.
+**${catalog.notMui.title}** ${catalog.notMui.body}
 
 ## Install
 
-1. A shadcn app on Base UI: \`npx shadcn init -b base\`.
-2. Add the registry to \`components.json\`: \`"registries": { "@m3": "${site}/r/{name}.json" }\`.
-3. The first time, install the theme with what you need: \`npx shadcn add @m3/theme @m3/<item>\`. Later, just \`npx shadcn add @m3/<item>\`.
-4. Or everything: \`npx shadcn add @m3/theme @m3/all\`.
+${catalog.install.map((step, i) => `${i + 1}. ${step}`).join('\n')}
 
-Components land in \`src/components/ui/<name>.tsx\` and boilerplate in \`src/boilerplate/<folder>/<File>.tsx\`. The CLI also installs each item's npm packages, shadcn components and m3 dependencies. The files are yours to edit.
+${catalog.installNote}
 
 ## Rules for code that uses m3
 
-- Colors come from tokens: \`bg-md-primary-container\`, \`text-md-on-surface\`, \`text-md-on-surface-variant\`, \`bg-md-surface-container\`, \`border-md-outline-variant\`, \`bg-md-error\` (or the shadcn ones: \`bg-primary\`, \`text-muted-foreground\`, \`border-border\`). Never hex, rgb or Tailwind palette colors like \`bg-blue-500\`.
-- Shape, depth and motion are tokens too: \`rounded-xl\`, \`shadow-elevation-1\` to \`shadow-elevation-3\`, \`ease-standard\`, \`ease-emphasized\`, \`duration-(--motion-duration-short)\`.
-- Composition uses Base UI's \`render\` prop, not Radix \`asChild\`: \`<Button nativeButton={false} render={<Link to="/x" />}>Open</Button>\`, \`<ListItem render={<button />}>\`.
-- Change callbacks receive the value, not an event: \`onValueChange(value)\`, \`onCheckedChange(checked)\`, \`onOpenChange(open)\`.
-- Dark mode is the \`.dark\` class on \`<html>\` (for example next-themes with \`attribute="class"\`). The tokens switch by themselves; do not add \`dark:\` color overrides.
-- \`cn\` comes from \`@/lib/utils\`. Components are named exports of \`@/components/ui/<name>\`; boilerplate components are default exports of \`@/boilerplate/<folder>/<File>\`.
-- In apps using the boilerplate, log through \`Logger\` from \`@/boilerplate/utils/logger\` with a code from \`ErrorCodes\`, not \`console\`.
+${catalog.rules.map((r) => `- ${r}`).join('\n')}
 `
 
   const llms = `${head}
@@ -282,6 +369,7 @@ Installed from shadcn, standard API, restyled by \`@m3/theme\` (\`npx shadcn add
 
 - [Full reference](${site}/llms-full.txt): every item's use-when line, install command, exports, props and example
 - [Live gallery](${site}/gallery): every component in all variants and states, plus the boilerplate's page components and utilities
+- [Landing page](${site}/): what m3 is, install steps, and the catalog with copy buttons
 - [Registry index](${site}/r/registry.json): every item; \`${site}/r/<name>.json\` has an item's full source
 - [README](${REPO}/blob/main/README.md): overview, install, how to override the theme and the boilerplate, credits, license
 - [AGENTS.md](${REPO}/blob/main/AGENTS.md): key rules, commands and repo map for AI assistants working in the m3 repo
@@ -295,7 +383,7 @@ Installed from shadcn, standard API, restyled by \`@m3/theme\` (\`npx shadcn add
 - [src/index.css](${REPO}/blob/main/src/index.css): maps theme variables to Tailwind utilities
 - [src/components/ui](${REPO}/tree/main/src/components/ui): all components (shadcn-generated and ${components.length} hand-built)
 - [src/boilerplate](${REPO}/tree/main/src/boilerplate): app shell, page header, list page, error boundary, route guard, logger, analytics, http client, cache, error codes
-- [scripts/build-registry.mjs](${REPO}/blob/main/scripts/build-registry.mjs): generates the registry, llms.txt and llms-full.txt
+- [scripts/build-registry.mjs](${REPO}/blob/main/scripts/build-registry.mjs): generates the registry, llms.txt, llms-full.txt and catalog.json
 - [scripts/check-theme.mjs](${REPO}/blob/main/scripts/check-theme.mjs): theme validator (variables, light and dark, WCAG contrast)
 
 ## Optional
@@ -341,5 +429,5 @@ ${boilerplate.map(section).join('\n')}
 
 Installed from shadcn, standard API, restyled by \`@m3/theme\` (\`npx shadcn add <name>\`): ${shadcn.join(', ')}.
 `
-  return { llms, llmsFull }
+  return { catalog: `${JSON.stringify(catalog, null, 2)}\n`, llms, llmsFull }
 }

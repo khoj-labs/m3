@@ -4,7 +4,8 @@
 //   M3_REGISTRY_URL=http://localhost:4199/r npm run registry:build  # for a local install test
 //   npm run check:registry                                         # validate only; writes nothing
 //
-// It also writes public/llms.txt and public/llms-full.txt (see registry-docs.mjs).
+// It also writes public/llms.txt, public/llms-full.txt and public/catalog.json (see registry-docs.mjs).
+// catalog.json is what the landing page (/) and the gallery install lines read at runtime.
 //
 // Nothing here is edited by hand. Items are discovered from the folders below, the theme item is read from
 // src/theme.css + src/index.css, and each item's npm, registry and env dependencies are read from its source.
@@ -183,5 +184,6 @@ if (CHECK) {
   writeFileSync('registry.json', `${JSON.stringify(registry, null, 2)}\n`)
   writeFileSync('public/llms.txt', docs.llms)
   writeFileSync('public/llms-full.txt', docs.llmsFull)
+  writeFileSync('public/catalog.json', docs.catalog)
   execFileSync('npx', ['shadcn', 'build'], { stdio: 'inherit' })
 }

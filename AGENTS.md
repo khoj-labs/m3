@@ -10,7 +10,7 @@ If the user asks about the repo as a whole ("tldr this", "tell me everything", "
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Dev server. Look at `/gallery`: tabs for Components, Page components and Utils. |
+| `npm run dev` | Dev server (runs `registry:build` first, for `public/catalog.json`). `/` is the landing page; `/gallery` is the visual reference: tabs for Components, Page components and Utils. |
 | `npm run lint` / `npm run lint:fix` | oxlint + ESLint (ordering rules); `lint:fix` sorts imports |
 | `npm run typecheck` / `npm run build` | `tsc --noEmit` / typecheck + production build |
 | `npm run check:gallery` | Every component and boilerplate util must have a gallery section |
