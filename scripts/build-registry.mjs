@@ -162,7 +162,9 @@ const registry = {
     themeItem(),
     {
       name: ALL,
-      type: 'registry:item',
+      // registry:theme, so `add @m3/all` on its own replaces the app's existing colors (the CLI only does
+      // that when the first item is a theme).
+      type: 'registry:theme',
       title: 'Everything in m3',
       description: 'The theme, every m3 component and the whole boilerplate.',
       registryDependencies: [`${BASE}/${THEME}.json`, ...sourceItems.map((i) => `${BASE}/${i.name}.json`)],

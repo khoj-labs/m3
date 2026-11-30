@@ -238,10 +238,11 @@ const NOT_MUI = "Rating, SpeedDial, TransferList, Stepper, Backdrop, Paper, AppB
 const INSTALL_NOTE = "Components land in `src/components/ui/<name>.tsx` and boilerplate in `src/boilerplate/<folder>/<File>.tsx`. The CLI also installs each item's npm packages, shadcn components and m3 dependencies. The files are yours to edit."
 
 const installSteps = (site) => [
-  "A shadcn app on Base UI: `npx shadcn init -b base`.",
+  "A shadcn app on Base UI. New one: `npx shadcn create -t vite -b base -p nova -n my-app`.",
   `Add the registry to \`components.json\`: \`"registries": { "@m3": "${site}/r/{name}.json" }\`.`,
-  "The first time, install the theme with what you need: `npx shadcn add @m3/theme @m3/<item>`. Later, just `npx shadcn add @m3/<item>`.",
-  "Or everything: `npx shadcn add @m3/theme @m3/all`.",
+  "Everything (theme, components, boilerplate): `npx shadcn add @m3/all`.",
+  "Or some pieces, theme first the first time: `npx shadcn add @m3/theme @m3/<item>`. Later, just `npx shadcn add @m3/<item>`.",
+  "Updates: run the same `add` again; `--diff` shows the changes first.",
 ]
 
 const RULES = [

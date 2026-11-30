@@ -13,30 +13,27 @@ Material Design 3 components for React. [m3.khojlabs.com](https://m3.khojlabs.co
 
 ## Use m3 in your own app
 
-m3 is a shadcn registry, for new apps and existing ones alike. You install pieces with the shadcn CLI, and you get fixes later by running the same command again. Start from any shadcn app on Base UI. To create a new one:
+m3 is a shadcn registry: the shadcn CLI copies its files into your app, and running the same command again pulls fixes.
 
-```sh
-npx shadcn create -t vite -b base -p nova -n my-app
-```
+1. **Create an app** (skip if you already have a shadcn app on Base UI):
+   ```sh
+   npx shadcn create -t vite -b base -p nova -n my-app
+   ```
+2. **Add the registry** to `components.json`:
+   ```json
+   "registries": { "@m3": "https://m3.khojlabs.com/r/{name}.json" }
+   ```
+3. **Install everything** (theme, components and boilerplate):
+   ```sh
+   npx shadcn add @m3/all
+   ```
+   Or only some pieces, with the theme first the first time (the CLI only replaces your existing colors when the first item is a theme):
+   ```sh
+   npx shadcn add @m3/theme @m3/fab @m3/http @m3/app-shell
+   ```
+4. **Get updates** by running the same `add` again. The CLI asks before overwriting files you changed; add `--diff` to see the changes first (`npx shadcn add @m3/http --diff`).
 
-Then add the registry to your `components.json`:
-
-```json
-"registries": { "@m3": "https://m3.khojlabs.com/r/{name}.json" }
-```
-
-Then install the theme first, followed by whatever you want:
-
-```sh
-npx shadcn add @m3/theme @m3/all   # everything: components, boilerplate, theme
-npx shadcn add @m3/theme @m3/fab @m3/http @m3/app-shell   # or just the pieces you want
-```
-
-The files are copied into your project, so they are yours to edit. Each item brings what it needs: `@m3/http` brings the logger, cache and error codes; `@m3/app-shell` brings the header, side nav and `react-router-dom`.
-
-Put `@m3/theme` first the first time: the shadcn CLI only replaces your existing colors when a theme is the first item in the command. Dark mode uses the `.dark` class, so your theme toggle keeps working.
-
-**Getting updates:** run the same `add` command again (`npx shadcn add @m3/all`, or the items you use). The CLI asks before overwriting files you changed. To see what changed first, add `--diff` (`npx shadcn add @m3/http --diff`). The gallery is not part of the registry; it lives at [m3.khojlabs.com/gallery](https://m3.khojlabs.com/gallery).
+The files are yours to edit. Each item brings what it needs: `@m3/http` brings the logger, cache and error codes; `@m3/app-shell` brings the header, side nav and `react-router-dom`. Dark mode uses the `.dark` class, so your theme toggle keeps working. The gallery is not installed; it lives at [m3.khojlabs.com/gallery](https://m3.khojlabs.com/gallery).
 
 **Using an AI assistant?** Point it at [`https://m3.khojlabs.com/llms.txt`](https://m3.khojlabs.com/llms.txt), an index with one use-when line per item, or at [`llms-full.txt`](https://m3.khojlabs.com/llms-full.txt), which adds each item's exports, props and an example.
 
