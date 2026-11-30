@@ -11,15 +11,6 @@ Material Design 3 components for React. [m3.khojlabs.com](https://m3.khojlabs.co
 4. Adds every color, radius, font and easing value in **one file**, `src/theme.css`; you can change the look of the whole library by replacing that file.
 5. Adds application boilerplate (`src/boilerplate`) from react-gold-tsx - page header, list page, empty and 404 pages, app shell with collapsible side nav, route guard, alerts, error boundary, and utilities: logger, analytics facade, HTTP client, localStorage cache and keys, API error codes
 
-## Getting started
-
-```sh
-npm install
-npm run dev
-```
-
-Then open `/` for the landing page: what m3 is, install steps, and a catalog of every item. Open `/gallery` for every component in all variants and states, plus tabs for the boilerplate's page components and utilities. Each gallery section shows its `npx shadcn add` line.
-
 ## Use m3 in your own app
 
 m3 is a shadcn registry, for new apps and existing ones alike. You install pieces with the shadcn CLI, and you get fixes later by running the same command again. Start from any shadcn app on Base UI. To create a new one:
@@ -60,6 +51,15 @@ Ask your AI assistant to read [`docs/theming.md`](docs/theming.md) and make you 
 API host, analytics, logging, errors, storage, navigation and auth are each set with one config call or prop. See [Configuring the boilerplate](docs/conventions.md#configuring-the-boilerplate), or point your assistant at [`llms-full.txt`](https://m3.khojlabs.com/llms-full.txt).
 
 ## Development
+
+To work on m3-web itself:
+
+```sh
+npm install
+npm run dev
+```
+
+Then open `/gallery` to see every component and boilerplate piece in every state. `/` is the landing page.
 
 Commands and the six checks that must pass are in [`AGENTS.md`](AGENTS.md); code style and tooling gotchas are in [`docs/conventions.md`](docs/conventions.md).
 
