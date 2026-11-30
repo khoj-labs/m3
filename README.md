@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-Then open `/gallery`: every component in all variants and states, plus tabs for the boilerplate's page components and utilities.
+Then open `/` for the landing page: what m3 is, install steps, and a catalog of every item. Open `/gallery` for every component in all variants and states, plus tabs for the boilerplate's page components and utilities. Each gallery section shows its `npx shadcn add` line.
 
 # Use m3 in your own app
 
@@ -46,6 +46,8 @@ npx shadcn add @m3/theme @m3/all   # everything
 The files are copied into your project, so they are yours to edit. Each item brings what it needs: `@m3/http` brings the logger, cache and error codes; `@m3/app-shell` brings the header, side nav and `react-router-dom`. Run the same command again later to pull fixes; the CLI asks before overwriting files you changed.
 
 Put `@m3/theme` first the first time: the shadcn CLI only replaces your existing colors when a theme is the first item in the command. Dark mode uses the `.dark` class, so your theme toggle keeps working.
+
+**Using an AI assistant?** Point it at [`https://m3.khojlabs.com/llms.txt`](https://m3.khojlabs.com/llms.txt), an index with one use-when line per item, or at [`llms-full.txt`](https://m3.khojlabs.com/llms-full.txt), which adds each item's exports, props and an example.
 
 # Overriding the theme
 
@@ -80,15 +82,15 @@ Every file in `src/themes` shows up in the gallery's "Preview" section automatic
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Start the dev server |
+| `npm run dev` | Build the registry and `catalog.json` (`predev`), then start the dev server |
 | `npm run build` | Build the registry, typecheck and build |
 | `npm run typecheck` | Typecheck the app (`tsc --noEmit -p tsconfig.app.json`) |
 | `npm run lint` | oxlint (correctness) plus ESLint (ordering rules) |
 | `npm run lint:fix` | Same, applying auto-fixes (import order) |
 | `npm run check:gallery` | Fails if a component in `src/components/ui` or a component/util in `src/boilerplate` has no gallery section |
 | `npm run check:theme` | Validates `src/theme.css` and every file in `src/themes`: required variables, light and dark, contrast (`--verbose` prints every ratio) |
-| `npm run check:registry` | Fails if a component or boilerplate file imports something that is not a registry item |
-| `npm run registry:build` | Generates the registry into `public/r` (`npm run build` runs it too) |
+| `npm run check:registry` | Fails if a component or boilerplate file imports something that is not a registry item, or if an item lacks its use-when line or gallery example |
+| `npm run registry:build` | Generates the registry into `public/r`, plus `public/llms.txt`, `public/llms-full.txt` and `public/catalog.json` (`npm run build` runs it too) |
 
 Code conventions enforced by ESLint on hand-written code (shadcn-generated files are excluded):
 
