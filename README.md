@@ -1,4 +1,4 @@
-# m3
+# m3-web
 
 ### [https://m3.khojlabs.com](https://m3.khojlabs.com)
 Material Design 3 components for React
