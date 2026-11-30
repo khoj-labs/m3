@@ -1,7 +1,7 @@
+import PageHeader from "@/boilerplate/common/PageHeader"
+import BrandedLayout from "@/boilerplate/layouts/BrandedLayout"
 import { Typography } from "@/components/ui/typography"
 import { Section } from "@/gallery/Section"
-import PageHeader from "../common/PageHeader"
-import BrandedLayout from "../layouts/BrandedLayout"
 import Frame from "./Frame"
 import Snippet from "./Snippet"
 

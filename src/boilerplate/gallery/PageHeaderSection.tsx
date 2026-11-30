@@ -1,12 +1,12 @@
 import { HouseIcon, icons, type LucideIcon } from "lucide-react"
 import { useState } from "react"
+import PageHeader from "@/boilerplate/common/PageHeader"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Switch } from "@/components/ui/switch"
 import { Typography } from "@/components/ui/typography"
 import { Section } from "@/gallery/Section"
-import PageHeader from "../common/PageHeader"
 import { Field } from "./GalleryField"
 import Snippet from "./Snippet"
 
@@ -69,6 +69,16 @@ export function PageHeaderSection() {
         <div className="mt-6 flex flex-col gap-2"><Skeleton className="h-4 w-2/3" /><Skeleton className="h-4 w-1/2" /><Skeleton className="h-4 w-3/5" /></div>
       </div>
       <Snippet code={snippet} />
+      <Snippet code={`import { InboxIcon } from "lucide-react"
+import PageHeader from "@/boilerplate/common/PageHeader"
+
+<PageHeader
+  title="Inbox"
+  Icon={InboxIcon}
+  subtitle="Messages from your team"
+  createLink="/inbox/new" // shows a "Create New" button (rename it with createLabel)
+  breadcrumbs={[{ label: "Home", href: "/" }, { label: "Inbox", href: "/inbox" }]}
+/>`} />
     </Section>
   )
 }

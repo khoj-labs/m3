@@ -1,3 +1,4 @@
+/** Breadcrumb trail of router links with optional icons. Use when showing where a page sits in the app. */
 import { Fragment, type ReactNode } from "react"
 import { Link } from "react-router-dom"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"

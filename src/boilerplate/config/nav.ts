@@ -1,3 +1,4 @@
+/** NavItem type for the side nav and menus. Use when defining the navigation entries passed to AppShell. */
 import type { LucideIcon } from "lucide-react"
 
 export type NavItem = {

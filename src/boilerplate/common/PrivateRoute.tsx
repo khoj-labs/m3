@@ -1,3 +1,4 @@
+/** Route guard that redirects when signed out. Use when protecting react-router routes behind your auth state. */
 import type { ReactNode } from "react"
 import { Navigate, Outlet } from "react-router-dom"
 import Spinner from "./Spinner"

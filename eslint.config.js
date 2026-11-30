@@ -24,6 +24,8 @@ export default tseslint.config(
     rules: {
       // Only utils/logger.ts may touch the console; everything else uses Logger.
       'no-console': 'error',
+      // cn lives in @/lib/utils (which re-exports it from the shadcn "cn" alias); never import the bare package.
+      'no-restricted-imports': ['error', { paths: [{ name: 'cn', message: "Import cn from '@/lib/utils'" }] }],
       // No line over 120 characters. URLs and strings may run long.
       'max-len': ['error', { code: 120, ignoreUrls: true, ignoreStrings: true, ignoreTemplateLiterals: true, ignoreRegExpLiterals: true }],
       // About 100 lines per file, not counting blank lines and comments. Split a file that grows past it.
@@ -41,6 +43,15 @@ export default tseslint.config(
         pathGroups: [{ group: 'internal', pattern: '@/**' }],
         pathGroupsExcludedImportTypes: ['builtin', 'external'],
       }],
+    },
+  },
+  { files: ['src/lib/utils.ts'], rules: { 'no-restricted-imports': 'off' } },
+  // Boilerplate imports go through the @/ alias. Bans the literal "../" specifier (import-x/no-relative-parent-imports
+  // is not used: it flags any resolved path outside the file's folder, so it would reject valid @/ imports too).
+  {
+    files: ['src/boilerplate/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [{ group: ['../*', '../**'], message: "Use the '@/boilerplate/...' alias instead of '../'" }] }],
     },
   },
   { files: ['src/boilerplate/utils/logger.ts'], rules: { 'no-console': 'off' } },

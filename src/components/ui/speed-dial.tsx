@@ -1,9 +1,10 @@
+/** FAB that fans out into labelled action buttons. Use when one floating button must offer a few actions. */
 import type { VariantProps } from "class-variance-authority"
-import { cn } from "cn"
 import { PlusIcon } from "lucide-react"
 import * as React from "react"
 import { Fab } from "@/components/ui/fab"
 import { actionsVariants } from "@/components/ui/speed-dial.variants"
+import { cn } from "@/lib/utils"
 
 type SpeedDialAction = { icon: React.ReactNode; key: string; label: string; onSelect?: () => void }
 
@@ -70,7 +71,7 @@ function SpeedDial({
               horizontal ? "flex-col" : "flex-row-reverse",
               open ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none scale-50 opacity-0"
             )}
-            style={{ transitionDelay: open ? `${i * 30}ms` : "0ms" }}
+            style={{ transitionDelay: open ? `calc(var(--motion-stagger) * ${i})` : "0ms" }}
           >
             <Fab
               role="menuitem"

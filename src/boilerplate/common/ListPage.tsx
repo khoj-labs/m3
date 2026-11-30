@@ -1,3 +1,4 @@
+/** Index page: header, spinner, empty state and rows from your data. Use when listing a collection (CRUD index). */
 import type { LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import { List, ListItem } from "@/components/ui/list"

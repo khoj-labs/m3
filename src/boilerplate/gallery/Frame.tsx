@@ -1,4 +1,4 @@
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
 /**
  * A box that contains `position: fixed` descendants (the transform makes it their containing

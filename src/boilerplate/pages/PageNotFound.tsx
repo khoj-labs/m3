@@ -1,3 +1,4 @@
+/** 404 page with a link home. Use when rendering the catch-all route. */
 import { FileQuestionIcon, HomeIcon } from "lucide-react"
 import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"

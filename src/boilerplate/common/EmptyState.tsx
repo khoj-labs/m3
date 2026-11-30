@@ -1,3 +1,4 @@
+/** Centred icon, title, description and optional action. Use when a list or page has no data yet. */
 import type { LucideIcon } from "lucide-react"
 import { PackageOpenIcon } from "lucide-react"
 import { Typography } from "@/components/ui/typography"

@@ -1,3 +1,4 @@
+/** Structured logger, the only code that touches console. Use when logging errors, warnings or info. */
 import { CacheKeys } from './constants'
 
 /**

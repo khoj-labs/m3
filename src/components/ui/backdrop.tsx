@@ -1,6 +1,7 @@
+/** Full-screen scrim that fades in and out. Use when blocking the page during loading or behind a custom overlay. */
 import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "cn"
 import * as React from "react"
+import { cn } from "@/lib/utils"
 
 const backdropVariants = cva(
   "fixed inset-0 z-50 flex items-center justify-center transition-opacity duration-(--motion-duration-medium) ease-standard",

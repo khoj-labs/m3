@@ -1,3 +1,4 @@
+/** API endpoint map built from VITE_API_HOST. Use when adding or looking up backend endpoint URLs. */
 /**
  * Central place for API endpoints. Set VITE_API_HOST (see .env.example) to point at a
  * backend; unset, requests go to the same origin ("/"), which is what a dev proxy wants.

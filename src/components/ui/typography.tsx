@@ -1,8 +1,9 @@
+/** Text in the M3 type scale with tone and alignment. Use when rendering headings or body text. */
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "cn"
 import * as React from "react"
+import { cn } from "@/lib/utils"
 
 /** M3 type scale. Each variant has a sensible default element (see `defaultTag`). */
 const typographyVariants = cva("m-0", {

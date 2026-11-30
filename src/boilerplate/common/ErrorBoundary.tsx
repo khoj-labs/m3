@@ -1,9 +1,10 @@
+/** Error boundary that logs and shows a fallback. Use when wrapping routes so a render crash does not blank the app. */
 import { HomeIcon, TriangleAlertIcon } from "lucide-react"
 import React, { type ErrorInfo, type ReactNode } from "react"
+import { ErrorCodes } from "@/boilerplate/utils/errorCodes"
+import { Logger } from "@/boilerplate/utils/logger"
 import { Button } from "@/components/ui/button"
 import { Typography } from "@/components/ui/typography"
-import { ErrorCodes } from "../utils/errorCodes"
-import { Logger } from "../utils/logger"
 
 type Props = {
   children?: ReactNode

@@ -2,7 +2,7 @@
 
 Rules for working in the m3 codebase, for people and assistants. The short, always-on version is in [AGENTS.md](../AGENTS.md); theming is in [theming.md](theming.md).
 
-**Done means** lint, typecheck, build, `check:gallery` and `check:theme` all pass. There is no test runner; verify UI changes in the browser at `/gallery`.
+**Done means** lint, typecheck, build, `check:gallery`, `check:theme` and `check:registry` all pass. There is no test runner; verify UI changes in the browser at `/gallery`.
 
 ## Components
 
@@ -25,12 +25,41 @@ Every component is on Base UI; `radix-ui` is no longer a dependency. Two things 
 - Throw `ApiError` for HTTP failures; add error codes to `ErrorCodes` in `utils/errorCodes.ts`.
 - react-router v7 forbids nested routers. A demo that needs its own router goes in `EmbedRoutes.tsx` and is shown in an `<iframe>`.
 - No MUI, Emotion or Auth0. `PrivateRoute` is auth-agnostic on purpose.
+- Import across folders with `@/boilerplate/...`, never `../` (ESLint error). Sibling `./` imports are fine.
+
+### Configuring the boilerplate
+
+| To change | Use |
+| --- | --- |
+| API base URL | `VITE_API_HOST` (see `.env.example`) and `configureHttp({ baseUrl, getToken, timeoutMs })` |
+| Analytics provider | `configureAnalytics({ adapters: [yourAdapter] })`; an adapter is five methods (`init`, `identify`, `pageView`, `reset`, `track`) |
+| Error handling | `<ErrorBoundary fallback onError homeHref supportEmail>`; add your own groups to `ErrorCodes`; `http` throws `ApiError` (use `errorCodeFromStatus` to map a status to a code) |
+| Logging | `Logger.error(code, details)` (also `info`, `warn`); `setLogUserId(id)` attributes later logs to a user; `onLog(listener)` forwards every entry to your own sink (Sentry, Datadog, ...) |
+| Storage | Keys live in `CacheKeys`; read and write through `save`, `retrieve`, `saveJson`, `retrieveJson` and `remove` |
+| Navigation | Pass `NavItem[]` to `<AppShell nav userMenu />` |
+| Auth | `<PrivateRoute isAuthenticated isLoading redirectTo />` is auth-agnostic; bring your own provider |
+
+## Registry
+
+m3 is a shadcn registry. `scripts/build-registry.mjs` generates it; nothing about it is written by hand.
+
+- **Items are discovered.** Every hand-built file in `src/components/ui` and every file in `src/boilerplate/{common,config,layouts,pages,utils}` is an item, named in kebab-case after the file (`AppShell.tsx` becomes `app-shell`). A `.types.ts` or `.variants.ts` file ships inside the item it is named after. The gallery is never shipped.
+- **Dependencies are read from imports.** Packages become npm dependencies, shadcn-generated components become shadcn dependencies, other m3 files become `@m3/...` dependencies, and `import.meta.env.VITE_*` becomes an env var (value from `.env.example`).
+- **The theme item is read from `src/theme.css` and `src/index.css`.** Consumers get the dark values under `.dark` (so their toggle works); this repo keeps the media query.
+- **`@m3/all` is a `registry:theme` item** that depends on the theme and every other item, so `npx shadcn add @m3/all` alone replaces the app's colors. Other items need `@m3/theme` first in the first `add`.
+- **Boilerplate installs at `src/boilerplate/...`** in the consumer's project, so its `@/boilerplate/...` imports keep working.
+- **Every item starts with a use-when line.** Line 1 of the item's main file (the one it is named after, not its `.types`/`.variants` helper) is `/** <What it is>. Use when <situation>. */`, before the imports, at most 120 characters. `check:registry` fails without it.
+- **Every item has an example.** Its gallery `<Section name="<file name>">` holds a ``<Snippet code={`...`} />`` with typical usage, real import paths and the real props; the first static snippet in the section is the example. `check:registry` fails without it.
+- **`catalog.json` powers `/` and the gallery install lines.** `registry-docs.mjs` writes `public/catalog.json` next to llms.txt; the landing page (`src/landing/`) fetches it at runtime, each gallery section shows its install line from it, and llms.txt is rendered from the same data, so none of the three can drift.
+- `npm run check:registry` fails if an m3 file imports something that is not an item. `npm run build` writes `public/r/*.json`, so the deploy serves them at `https://m3.khojlabs.com/r/<item>.json`. It also writes `public/llms.txt` (orientation and a catalog with one use-when line per item) and `public/llms-full.txt` (plus each item's exports, verbatim props and type blocks, cva variants and example) via `scripts/registry-docs.mjs`; both are gitignored and never edited by hand.
+- To test an install locally: `M3_REGISTRY_URL=http://localhost:4199/r npm run registry:build`, serve `public/` on that port, then in a blank `npx shadcn init -b base` app run `npx shadcn add http://localhost:4199/r/theme.json http://localhost:4199/r/<item>.json`.
 
 ## Code style (ESLint-enforced on hand-written files)
 
 - Type and prop members: required first, then optional, each group alphabetical (case-insensitive).
 - Imports: libraries, then `@/` imports, then parent (`../`), then sibling (`./`); alphabetical within each group; no blank lines between imports. `npm run lint:fix` sorts them.
 - `erasableSyntaxOnly` is on: no `enum`, no constructor parameter properties. Use `as const` objects.
+- `cn` comes from `@/lib/utils`, never the bare `cn` package (ESLint error outside `src/lib/utils.ts`). shadcn-generated files are exempt.
 
 ## Tooling gotchas
 
@@ -41,4 +70,4 @@ Every component is on Base UI; `radix-ui` is no longer a dependency. Two things 
 
 - **New theme:** follow [theming.md](theming.md) ("Create a theme"), then `npm run check:theme -- src/themes/<name>.css`. It appears in the gallery's "Preview" section automatically.
 - **Apply a theme:** copy `src/themes/<name>.css` over `src/theme.css` (the bundled themes are `violet.css`, the default, and `ocean.css`), then run `npm run check:theme` and `npm run build`.
-- **New component or util:** follow the rules above, then run all five "done" commands.
+- **New component or util:** follow the rules above, then run all six "done" commands. It joins the registry automatically.

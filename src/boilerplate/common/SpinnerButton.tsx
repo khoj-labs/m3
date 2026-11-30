@@ -1,3 +1,4 @@
+/** Button that disables itself and spins while isLoading. Use when a click starts an async action like Save. */
 import { Loader2Icon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 

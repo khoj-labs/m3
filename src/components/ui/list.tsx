@@ -1,8 +1,9 @@
+/** List rows with icon, two-line text, trailing slot and dividers. Use when showing items to pick or navigate. */
 import { useRender } from "@base-ui/react/use-render"
 import type { VariantProps } from "class-variance-authority"
-import { cn } from "cn"
 import * as React from "react"
 import { listItemVariants } from "@/components/ui/list.variants"
+import { cn } from "@/lib/utils"
 
 function List({ className, dense, ...props }: React.ComponentProps<"ul"> & { dense?: boolean }) {
   return (

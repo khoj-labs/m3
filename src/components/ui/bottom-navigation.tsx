@@ -1,6 +1,7 @@
+/** M3 navigation bar of 3 to 5 icon tabs. Use when switching between top-level views on mobile. */
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
 const bottomNavigationVariants = cva(
   "flex h-20 w-full items-stretch justify-around gap-2 bg-md-surface-container px-2 pt-3 pb-4",

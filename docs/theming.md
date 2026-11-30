@@ -9,6 +9,7 @@ Everything visual comes from one CSS file. This page is the spec for it, written
 - The file has three parts, in this order: light values in `:root`, dark values in `@media (prefers-color-scheme: dark) { :root { ... } }` (color roles only), then the shadcn token mapping in a second `:root` (the same in both modes).
 - `src/index.css` turns the variables into Tailwind utilities (`bg-md-primary-container`, `shadow-elevation-2`, `ease-emphasized`, `rounded-xl`, ...). You never edit `index.css` to theme.
 - Dark mode follows the system preference. There is no `.dark` class and no toggle.
+- The registry's `@m3/theme` item is generated from this file. Apps that install it get the dark values under `.dark` instead of the media query, so their own theme toggle works.
 
 ## Create a theme
 
@@ -55,7 +56,7 @@ Colors in `oklch()`, `#hex` and `rgb()` are checked. Other formats (for example 
 | Seed hues | `--hue-primary`, `--hue-secondary`, `--hue-tertiary`, `--hue-error`, `--hue-neutral` | oklch hue angle, 0 to 360. `--hue-neutral` tints the surfaces and outlines. |
 | Typography | `--typeface-sans`, `--typeface-heading`, `--typeface-mono` | Font stacks. `--typeface-heading` may reference `var(--typeface-sans)`. |
 | Shape | `--shape-xs`, `--shape-sm`, `--shape-md`, `--shape-lg`, `--shape-xl`, `--shape-full` | Border radii. `--shape-full` makes pills. |
-| Motion | `--motion-easing-standard`, `--motion-easing-emphasized`, `--motion-easing-accelerate`, `--motion-duration-short`, `--motion-duration-medium`, `--motion-duration-long` | Used by every transition. |
+| Motion | `--motion-easing-standard`, `--motion-easing-emphasized`, `--motion-easing-accelerate`, `--motion-duration-short`, `--motion-duration-medium`, `--motion-duration-long`, `--motion-stagger` | Used by every transition; `--motion-stagger` is the delay between items that animate in sequence (Speed Dial). |
 | Elevation | `--elevation-0` ... `--elevation-3` | Box shadows built from `--md-shadow`. |
 | Layout | `--layout-appbar-height`, `--layout-sidebar-width`, `--layout-sidebar-width-collapsed` | App shell sizes. |
 | Color roles | `--md-*` (table below) | The full M3 role set. Defined for light in `:root` and for dark in the media block. |

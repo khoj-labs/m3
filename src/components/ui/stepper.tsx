@@ -1,9 +1,10 @@
+/** Numbered step progress, horizontal or vertical. Use when a task is split into ordered steps (wizard, checkout). */
 import type { VariantProps } from "class-variance-authority"
-import { cn } from "cn"
 import { CheckIcon, XIcon } from "lucide-react"
 import * as React from "react"
 import type { StepDef, StepStatus } from "@/components/ui/stepper.types"
 import { stepperVariants } from "@/components/ui/stepper.variants"
+import { cn } from "@/lib/utils"
 
 function StepIndicator({ status, index }: { index: number; status: StepStatus }) {
   return (

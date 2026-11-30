@@ -1,3 +1,4 @@
+/** Vendor-neutral analytics facade with pluggable adapters. Use when tracking page views, events and users. */
 import type { AnalyticsAdapter, EventName, EventProperties, IdentifyUserArgs } from "./analytics.types"
 import { Logger } from "./logger"
 

@@ -1,74 +1,64 @@
 # m3-web
 
-### [https://m3.khojlabs.com](https://m3.khojlabs.com)
-Material Design 3 components for React
+Material Design 3 components for React. [m3.khojlabs.com](https://m3.khojlabs.com)
 
 <img width="250" height="150" alt="" src="https://github.com/user-attachments/assets/93bc64d6-3211-4a81-a95b-2c89c6c6e870" />
 
-# What
+## What
 1. m3 takes the 30 shadcn/ui components that map to Material UI's core set
 2. adds the 11 that shadcn doesn't ship (Rating, Transfer List, FAB, List, Typography, Backdrop, App Bar, Paper, Bottom Navigation, Speed Dial, Stepper)
 3. restyles all of them with M3 design tokens: tonal surface colors, pill and large radii, and a shared motion curve. Dark mode follows the system preference.
 4. Adds every color, radius, font and easing value in **one file**, `src/theme.css`; you can change the look of the whole library by replacing that file.
 5. Adds application boilerplate (`src/boilerplate`) from react-gold-tsx - page header, list page, empty and 404 pages, app shell with collapsible side nav, route guard, alerts, error boundary, and utilities: logger, analytics facade, HTTP client, localStorage cache and keys, API error codes
 
-# Getting Started
+## Use m3 in your own app
+
+m3 is a shadcn registry: the shadcn CLI copies its files into your app, and running the same command again pulls fixes.
+
+1. **Create an app** (skip if you already have a shadcn app on Base UI):
+   ```sh
+   npx shadcn create -t vite -b base -p nova -n my-app
+   ```
+2. **Add the registry** to `components.json`:
+   ```json
+   "registries": { "@m3": "https://m3.khojlabs.com/r/{name}.json" }
+   ```
+3. **Install everything** (theme, components and boilerplate):
+   ```sh
+   npx shadcn add @m3/all
+   ```
+   Or only some pieces, with the theme first the first time (the CLI only replaces your existing colors when the first item is a theme):
+   ```sh
+   npx shadcn add @m3/theme @m3/fab @m3/http @m3/app-shell
+   ```
+4. **Get updates** by running the same `add` again. The CLI asks before overwriting files you changed; add `--diff` to see the changes first (`npx shadcn add @m3/http --diff`).
+
+The files are yours to edit. Each item brings what it needs: `@m3/http` brings the logger, cache and error codes; `@m3/app-shell` brings the header, side nav and `react-router-dom`. Dark mode uses the `.dark` class, so your theme toggle keeps working. The gallery is not installed; it lives at [m3.khojlabs.com/gallery](https://m3.khojlabs.com/gallery).
+
+**Using an AI assistant?** Point it at [`https://m3.khojlabs.com/llms.txt`](https://m3.khojlabs.com/llms.txt), an index with one use-when line per item, or at [`llms-full.txt`](https://m3.khojlabs.com/llms-full.txt), which adds each item's exports, props and an example.
+
+## Customize
+
+### Theme
+
+Ask your AI assistant to read [`docs/theming.md`](docs/theming.md) and make you a theme. Tell it your brand colors, mood, typeface and corner style.
+
+### Boilerplate
+
+API host, analytics, logging, errors, storage, navigation and auth are each set with one config call or prop. See [Configuring the boilerplate](docs/conventions.md#configuring-the-boilerplate), or point your assistant at [`llms-full.txt`](https://m3.khojlabs.com/llms-full.txt).
+
+## Development
+
+To work on m3-web itself:
 
 ```sh
 npm install
 npm run dev
 ```
 
-Then open `/gallery`: every component in all variants and states, plus tabs for the boilerplate's page components and utilities.
+Then open `/gallery` to see every component and boilerplate piece in every state. `/` is the landing page.
 
-# Overriding the theme
-
-## Make your own theme
-
-Nobody has to hand-write one. A theme is five seed hues plus fonts, shapes and motion, and `npm run check:theme` validates the result (every variable present, light and dark both defined, WCAG contrast). So hand the job to an AI assistant; it reads [`AGENTS.md`](AGENTS.md) and [`docs/theming.md`](docs/theming.md) on its own. Fill in the angle brackets:
-
-```text
-Create a new m3 theme called "<name>".
-Read docs/theming.md first and follow "Create a theme".
-Brand: <describe your brand, or give hex colors>. Mood: <calm, playful, corporate, ...>. Typeface: <a font, or "keep Geist">. Corners: <sharp | default | very round>.
-Write src/themes/<name>.css, then run `npm run check:theme -- src/themes/<name>.css` and fix every error until it passes.
-```
-
-For example: name `forest`, brand "deep green with warm amber accents", mood "calm", typeface "keep Geist", corners "very round".
-
-Every file in `src/themes` shows up in the gallery's "Preview" section automatically, so you can try it across all components before applying it. To apply it, ask the assistant to copy it over `src/theme.css`, which is the only place visual values are defined. The full spec is in [`docs/theming.md`](docs/theming.md).
-
-## Overriding the boilerplate
-
-| To change | Use |
-| --- | --- |
-| API base URL | `VITE_API_HOST` (see `.env.example`) and `configureHttp({ baseUrl, getToken, timeoutMs })` |
-| Analytics provider | `configureAnalytics({ adapters: [yourAdapter] })`; an adapter is five methods (`init`, `identify`, `pageView`, `reset`, `track`) |
-| Error handling | `<ErrorBoundary fallback onError homeHref supportEmail>`; add your own groups to `ErrorCodes`; `http` throws `ApiError` (use `errorCodeFromStatus` to map a status to a code) |
-| Logging | `Logger.error(code, details)` (also `info`, `warn`); `setLogUserId(id)` attributes later logs to a user; `onLog(listener)` forwards every entry to your own sink (Sentry, Datadog, ...) |
-| Storage | Keys live in `CacheKeys`; read and write through `save`, `retrieve`, `saveJson`, `retrieveJson` and `remove` |
-| Navigation | Pass `NavItem[]` to `<AppShell nav userMenu />` |
-| Auth | `<PrivateRoute isAuthenticated isLoading redirectTo />` is auth-agnostic; bring your own provider |
-
-## Development
-
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the dev server |
-| `npm run build` | Typecheck and build |
-| `npm run typecheck` | Typecheck the app (`tsc --noEmit -p tsconfig.app.json`) |
-| `npm run lint` | oxlint (correctness) plus ESLint (ordering rules) |
-| `npm run lint:fix` | Same, applying auto-fixes (import order) |
-| `npm run check:gallery` | Fails if a component in `src/components/ui` or a component/util in `src/boilerplate` has no gallery section |
-| `npm run check:theme` | Validates `src/theme.css` and every file in `src/themes`: required variables, light and dark, contrast (`--verbose` prints every ratio) |
-
-Code conventions enforced by ESLint on hand-written code (shadcn-generated files are excluded):
-
-- Props and type members: required first, then optional, each alphabetical
-- Imports: libraries, then `@/` common, then parent, then sibling; alphabetical within each group
-- No `console` outside `src/boilerplate/utils/logger.ts`; use `Logger`
-
-TypeScript 7 runs `tsc`. typescript-eslint doesn't support TS 7 yet, so the `typescript` package name is aliased to the TS 6 API for ESLint only (see `package.json`). Remove the alias once typescript-eslint supports it.
+Commands and the six checks that must pass are in [`AGENTS.md`](AGENTS.md); code style and tooling gotchas are in [`docs/conventions.md`](docs/conventions.md).
 
 ## License
 
