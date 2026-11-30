@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Typography } from "@/components/ui/typography"
 
-const repoUrl = "https://github.com/khoj-labs/m3"
+const repoUrl = "https://github.com/khoj-labs/m3-web"
 
 /** GitHub mark (lucide no longer ships brand icons). */
 function GithubIcon() {

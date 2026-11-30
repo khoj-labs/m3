@@ -8,7 +8,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
 const GALLERIES = ['src/gallery', 'src/boilerplate/gallery']
-const REPO = 'https://github.com/khoj-labs/m3'
+const REPO = 'https://github.com/khoj-labs/m3-web'
 const USE_WHEN = /^\/\*\* (.+? Use when .+?) \*\/$/
 const FOLDER_ORDER = ['common', 'layouts', 'pages', 'config', 'utils']
 
