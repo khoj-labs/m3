@@ -54,18 +54,7 @@ Put `@m3/theme` first the first time: the shadcn CLI only replaces your existing
 
 ## Make your own theme
 
-Nobody has to hand-write one. A theme is five seed hues plus fonts, shapes and motion, and `npm run check:theme` validates the result (every variable present, light and dark both defined, WCAG contrast). So hand the job to an AI assistant; it reads [`AGENTS.md`](AGENTS.md) and [`docs/theming.md`](docs/theming.md) on its own. Fill in the angle brackets:
-
-```text
-Create a new m3 theme called "<name>".
-Read docs/theming.md first and follow "Create a theme".
-Brand: <describe your brand, or give hex colors>. Mood: <calm, playful, corporate, ...>. Typeface: <a font, or "keep Geist">. Corners: <sharp | default | very round>.
-Write src/themes/<name>.css, then run `npm run check:theme -- src/themes/<name>.css` and fix every error until it passes.
-```
-
-For example: name `forest`, brand "deep green with warm amber accents", mood "calm", typeface "keep Geist", corners "very round".
-
-Every file in `src/themes` shows up in the gallery's "Preview" section automatically, so you can try it across all components before applying it. To apply it, ask the assistant to copy it over `src/theme.css`, which is the only place visual values are defined. The full spec is in [`docs/theming.md`](docs/theming.md).
+Ask your AI assistant to read [`docs/theming.md`](docs/theming.md) and make you a theme. Tell it your brand colors, mood, typeface and corner style.
 
 ## Overriding the boilerplate
 
