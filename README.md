@@ -23,29 +23,30 @@ Then open `/` for the landing page: what m3 is, install steps, and a catalog of 
 
 # Use m3 in your own app
 
-**Start a new app from the whole thing** (components, boilerplate, gallery):
+m3 is a shadcn registry, for new apps and existing ones alike. You install pieces with the shadcn CLI, and you get fixes later by running the same command again. Start from any shadcn app on Base UI. To create a new one:
 
 ```sh
-npx degit khoj-labs/m3 my-app
+npx shadcn create -t vite -b base -p nova -n my-app
 ```
 
-**Or pick pieces into any shadcn app** (Base UI). Add the registry to your `components.json`:
+Then add the registry to your `components.json`:
 
 ```json
 "registries": { "@m3": "https://m3.khojlabs.com/r/{name}.json" }
 ```
 
-then install the theme first, followed by whatever you want:
+Then install the theme first, followed by whatever you want:
 
 ```sh
-npx shadcn init -b base
-npx shadcn add @m3/theme @m3/fab @m3/http @m3/app-shell
-npx shadcn add @m3/theme @m3/all   # everything
+npx shadcn add @m3/theme @m3/all   # everything: components, boilerplate, theme
+npx shadcn add @m3/theme @m3/fab @m3/http @m3/app-shell   # or just the pieces you want
 ```
 
-The files are copied into your project, so they are yours to edit. Each item brings what it needs: `@m3/http` brings the logger, cache and error codes; `@m3/app-shell` brings the header, side nav and `react-router-dom`. Run the same command again later to pull fixes; the CLI asks before overwriting files you changed.
+The files are copied into your project, so they are yours to edit. Each item brings what it needs: `@m3/http` brings the logger, cache and error codes; `@m3/app-shell` brings the header, side nav and `react-router-dom`.
 
 Put `@m3/theme` first the first time: the shadcn CLI only replaces your existing colors when a theme is the first item in the command. Dark mode uses the `.dark` class, so your theme toggle keeps working.
+
+**Getting updates:** run the same `add` command again (`npx shadcn add @m3/all`, or the items you use). The CLI asks before overwriting files you changed. To see what changed first, add `--diff` (`npx shadcn add @m3/http --diff`). The gallery is not part of the registry; it lives at [m3.khojlabs.com/gallery](https://m3.khojlabs.com/gallery).
 
 **Using an AI assistant?** Point it at [`https://m3.khojlabs.com/llms.txt`](https://m3.khojlabs.com/llms.txt), an index with one use-when line per item, or at [`llms-full.txt`](https://m3.khojlabs.com/llms-full.txt), which adds each item's exports, props and an example.
 
