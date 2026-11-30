@@ -1,18 +1,17 @@
 # m3-web
 
-### [https://m3.khojlabs.com](https://m3.khojlabs.com)
-Material Design 3 components for React
+Material Design 3 components for React. [m3.khojlabs.com](https://m3.khojlabs.com)
 
 <img width="250" height="150" alt="" src="https://github.com/user-attachments/assets/93bc64d6-3211-4a81-a95b-2c89c6c6e870" />
 
-# What
+## What
 1. m3 takes the 30 shadcn/ui components that map to Material UI's core set
 2. adds the 11 that shadcn doesn't ship (Rating, Transfer List, FAB, List, Typography, Backdrop, App Bar, Paper, Bottom Navigation, Speed Dial, Stepper)
 3. restyles all of them with M3 design tokens: tonal surface colors, pill and large radii, and a shared motion curve. Dark mode follows the system preference.
 4. Adds every color, radius, font and easing value in **one file**, `src/theme.css`; you can change the look of the whole library by replacing that file.
 5. Adds application boilerplate (`src/boilerplate`) from react-gold-tsx - page header, list page, empty and 404 pages, app shell with collapsible side nav, route guard, alerts, error boundary, and utilities: logger, analytics facade, HTTP client, localStorage cache and keys, API error codes
 
-# Getting Started
+## Getting started
 
 ```sh
 npm install
@@ -21,7 +20,7 @@ npm run dev
 
 Then open `/` for the landing page: what m3 is, install steps, and a catalog of every item. Open `/gallery` for every component in all variants and states, plus tabs for the boilerplate's page components and utilities. Each gallery section shows its `npx shadcn add` line.
 
-# Use m3 in your own app
+## Use m3 in your own app
 
 m3 is a shadcn registry, for new apps and existing ones alike. You install pieces with the shadcn CLI, and you get fixes later by running the same command again. Start from any shadcn app on Base UI. To create a new one:
 
@@ -50,46 +49,19 @@ Put `@m3/theme` first the first time: the shadcn CLI only replaces your existing
 
 **Using an AI assistant?** Point it at [`https://m3.khojlabs.com/llms.txt`](https://m3.khojlabs.com/llms.txt), an index with one use-when line per item, or at [`llms-full.txt`](https://m3.khojlabs.com/llms-full.txt), which adds each item's exports, props and an example.
 
-# Overriding the theme
+## Customize
 
-## Make your own theme
+### Theme
 
 Ask your AI assistant to read [`docs/theming.md`](docs/theming.md) and make you a theme. Tell it your brand colors, mood, typeface and corner style.
 
-## Overriding the boilerplate
+### Boilerplate
 
-| To change | Use |
-| --- | --- |
-| API base URL | `VITE_API_HOST` (see `.env.example`) and `configureHttp({ baseUrl, getToken, timeoutMs })` |
-| Analytics provider | `configureAnalytics({ adapters: [yourAdapter] })`; an adapter is five methods (`init`, `identify`, `pageView`, `reset`, `track`) |
-| Error handling | `<ErrorBoundary fallback onError homeHref supportEmail>`; add your own groups to `ErrorCodes`; `http` throws `ApiError` (use `errorCodeFromStatus` to map a status to a code) |
-| Logging | `Logger.error(code, details)` (also `info`, `warn`); `setLogUserId(id)` attributes later logs to a user; `onLog(listener)` forwards every entry to your own sink (Sentry, Datadog, ...) |
-| Storage | Keys live in `CacheKeys`; read and write through `save`, `retrieve`, `saveJson`, `retrieveJson` and `remove` |
-| Navigation | Pass `NavItem[]` to `<AppShell nav userMenu />` |
-| Auth | `<PrivateRoute isAuthenticated isLoading redirectTo />` is auth-agnostic; bring your own provider |
+API host, analytics, logging, errors, storage, navigation and auth are each set with one config call or prop. See [Configuring the boilerplate](docs/conventions.md#configuring-the-boilerplate), or point your assistant at [`llms-full.txt`](https://m3.khojlabs.com/llms-full.txt).
 
 ## Development
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Build the registry and `catalog.json` (`predev`), then start the dev server |
-| `npm run build` | Build the registry, typecheck and build |
-| `npm run typecheck` | Typecheck the app (`tsc --noEmit -p tsconfig.app.json`) |
-| `npm run lint` | oxlint (correctness) plus ESLint (ordering rules) |
-| `npm run lint:fix` | Same, applying auto-fixes (import order) |
-| `npm run check:gallery` | Fails if a component in `src/components/ui` or a component/util in `src/boilerplate` has no gallery section |
-| `npm run check:theme` | Validates `src/theme.css` and every file in `src/themes`: required variables, light and dark, contrast (`--verbose` prints every ratio) |
-| `npm run check:registry` | Fails if a component or boilerplate file imports something that is not a registry item, or if an item lacks its use-when line or gallery example |
-| `npm run registry:build` | Generates the registry into `public/r`, plus `public/llms.txt`, `public/llms-full.txt` and `public/catalog.json` (`npm run build` runs it too) |
-
-Code conventions enforced by ESLint on hand-written code (shadcn-generated files are excluded):
-
-- Props and type members: required first, then optional, each alphabetical
-- Imports: libraries, then `@/` common, then parent, then sibling; alphabetical within each group
-- No `console` outside `src/boilerplate/utils/logger.ts`; use `Logger`
-- `cn` from `@/lib/utils`; no `../` imports in `src/boilerplate`
-
-TypeScript 7 runs `tsc`. typescript-eslint doesn't support TS 7 yet, so the `typescript` package name is aliased to the TS 6 API for ESLint only (see `package.json`). Remove the alias once typescript-eslint supports it.
+Commands and the six checks that must pass are in [`AGENTS.md`](AGENTS.md); code style and tooling gotchas are in [`docs/conventions.md`](docs/conventions.md).
 
 ## License
 

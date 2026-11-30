@@ -27,6 +27,18 @@ Every component is on Base UI; `radix-ui` is no longer a dependency. Two things 
 - No MUI, Emotion or Auth0. `PrivateRoute` is auth-agnostic on purpose.
 - Import across folders with `@/boilerplate/...`, never `../` (ESLint error). Sibling `./` imports are fine.
 
+### Configuring the boilerplate
+
+| To change | Use |
+| --- | --- |
+| API base URL | `VITE_API_HOST` (see `.env.example`) and `configureHttp({ baseUrl, getToken, timeoutMs })` |
+| Analytics provider | `configureAnalytics({ adapters: [yourAdapter] })`; an adapter is five methods (`init`, `identify`, `pageView`, `reset`, `track`) |
+| Error handling | `<ErrorBoundary fallback onError homeHref supportEmail>`; add your own groups to `ErrorCodes`; `http` throws `ApiError` (use `errorCodeFromStatus` to map a status to a code) |
+| Logging | `Logger.error(code, details)` (also `info`, `warn`); `setLogUserId(id)` attributes later logs to a user; `onLog(listener)` forwards every entry to your own sink (Sentry, Datadog, ...) |
+| Storage | Keys live in `CacheKeys`; read and write through `save`, `retrieve`, `saveJson`, `retrieveJson` and `remove` |
+| Navigation | Pass `NavItem[]` to `<AppShell nav userMenu />` |
+| Auth | `<PrivateRoute isAuthenticated isLoading redirectTo />` is auth-agnostic; bring your own provider |
+
 ## Registry
 
 m3 is a shadcn registry. `scripts/build-registry.mjs` generates it; nothing about it is written by hand.
