@@ -1,7 +1,9 @@
 import { MoreVerticalIcon } from "lucide-react"
+import Snippet from "@/boilerplate/gallery/Snippet"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { RaisedCard } from "@/components/ui/raised-card"
 import { Section, Row } from "./Section"
 
 export function DisplayContainerSections() {
@@ -61,6 +63,36 @@ export function DisplayContainerSections() {
             <CardHeader><CardTitle>Media</CardTitle></CardHeader>
           </Card>
         </Row>
+      </Section>
+
+      <Section name="raised-card" title="Raised card">
+        <Row label="Default card / raised card (lighter than the page, with elevation-1)" className="items-start">
+          <Card className="w-64">
+            <CardHeader>
+              <CardTitle>Default card</CardTitle>
+              <CardDescription>bg-card</CardDescription>
+            </CardHeader>
+            <CardContent>Same content, default surface.</CardContent>
+          </Card>
+          <RaisedCard className="w-64">
+            <CardHeader>
+              <CardTitle>Raised card</CardTitle>
+              <CardDescription>bg-md-surface-raised</CardDescription>
+            </CardHeader>
+            <CardContent>Same content, raised surface.</CardContent>
+          </RaisedCard>
+          <RaisedCard elevation={0} className="w-64">
+            <CardHeader><CardTitle>No shadow</CardTitle></CardHeader>
+            <CardContent>elevation 0.</CardContent>
+          </RaisedCard>
+        </Row>
+        <Snippet code={`import { CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { RaisedCard } from "@/components/ui/raised-card"
+
+<RaisedCard>
+  <CardHeader><CardTitle>Revenue</CardTitle></CardHeader>
+  <CardContent>Chart goes here.</CardContent>
+</RaisedCard>`} />
       </Section>
     </>
   )

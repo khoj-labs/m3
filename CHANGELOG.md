@@ -4,6 +4,8 @@ All notable changes to m3-web are documented here.
 This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
+### Added
+- `--md-surface-raised` theme role (`bg-md-surface-raised`) and a `RaisedCard` component: a card that sits lighter than the page in light and dark mode. Re-add `@m3/theme` to get the token.
 
 ## [2.0.0] - 2026-12-01
 ### Breaking
