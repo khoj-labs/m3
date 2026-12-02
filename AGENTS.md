@@ -6,6 +6,10 @@ m3 is Material Design 3 components for React: the shadcn/ui components (on Base 
 
 If the user asks about the repo as a whole ("tldr this", "tell me everything", "what is this?") and no file is in focus, follow [docs/tour.md](docs/tour.md).
 
+## Khojlabs Internal
+
+Only for Khoj Labs agents. If `../docs/AGENTS.md` exists (the `khojlabs/docs` repo, checked out next to this one), read it first. It routes you to the shared principles, conventions and guides. Everyone else: ignore this section; this file is complete without it.
+
 ## Commands
 
 | Command | Purpose |
