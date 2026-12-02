@@ -5,7 +5,8 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 ### Added
-- `M3Card`: the three Material 3 card types over `Card` (`elevated`, `filled`, `outlined`), using existing color roles only. `filled` suits dashboard tiles: it contrasts with the page in light (darker) and dark (lighter). `check:theme` now also checks on-surface-variant on `surface-container-low` and `surface-container-highest`.
+- `@m3/m3-card`: `Card` with a `raised` prop (`raised` or `raised={1}` for level 1, `raised={2}` for level 2) and `CardTitle` at M3 headline-small. It wraps shadcn's Card without editing it, so shadcn updates still flow in. Dark mode shows the raise with a light edge instead of a shadow.
+- Tokens for raised cards: `--md-surface-raised` (light: container-lowest, dark: container-high) and the dark-only `--raised-shadow-1` and `--raised-shadow-2`. Apps that already have `@m3/theme` must add it again to get them.
 
 ## [2.0.0] - 2026-12-01
 ### Breaking

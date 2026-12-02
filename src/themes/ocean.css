@@ -78,7 +78,7 @@
   --md-surface-container: oklch(0.955 0.01 var(--hue-neutral));
   --md-surface-container-high: oklch(0.94 0.012 var(--hue-neutral));
   --md-surface-container-highest: oklch(0.92 0.014 var(--hue-neutral));
-  --md-surface-raised: var(--md-surface-container-lowest); /* opt-in lighter card surface (RaisedCard) */
+  --md-surface-raised: var(--md-surface-container-lowest); /* opt-in lighter card surface (Card raised, m3-card) */
   --md-on-surface: oklch(0.2 0.012 var(--hue-neutral));
   --md-on-surface-variant: oklch(0.45 0.02 var(--hue-neutral));
   --md-outline: oklch(0.58 0.02 var(--hue-neutral));

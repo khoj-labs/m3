@@ -16,6 +16,33 @@ export function ComponentsGroup() {
 
   return (
     <>
+      <Section name="ActionButtonGroup" title="ActionButtonGroup">
+        <ActionButtonGroup>
+          <Button variant="ghost">Cancel</Button>
+          <Button variant="outline">Save draft</Button>
+          <Button>Publish</Button>
+        </ActionButtonGroup>
+        <Snippet code={`<ActionButtonGroup>
+  <Button variant="ghost">Cancel</Button>
+  <Button>Publish</Button>
+</ActionButtonGroup>`} />
+      </Section>
+
+      <Section name="BreadcrumbsNavigation" title="BreadcrumbsNavigation">
+        <BreadcrumbsNavigation items={[
+          { href: "#BreadcrumbsNavigation", icon: <HouseIcon />, label: "Home" },
+          { href: "#projects", icon: <FolderIcon />, label: "Projects" },
+          { href: "#details", label: "Details (current page)" },
+        ]} />
+        <Snippet code={`<BreadcrumbsNavigation
+  items={[
+    { href: "/", icon: <House />, label: "Home" },
+    { href: "/projects", label: "Projects" },
+    { href: "/projects/42", label: "Details" }, // last item is the current page
+  ]}
+/>`} />
+      </Section>
+
       <Section name="Spinner" title="Spinner">
         <Row label="Sizes">
           <Spinner size="sm" className="w-auto py-0" />
@@ -65,33 +92,6 @@ export function ComponentsGroup() {
         <Snippet code={`<SpinnerButton isLoading={saving} onClick={save}>
   Save
 </SpinnerButton>`} />
-      </Section>
-
-      <Section name="BreadcrumbsNavigation" title="BreadcrumbsNavigation">
-        <BreadcrumbsNavigation items={[
-          { href: "#BreadcrumbsNavigation", icon: <HouseIcon />, label: "Home" },
-          { href: "#projects", icon: <FolderIcon />, label: "Projects" },
-          { href: "#details", label: "Details (current page)" },
-        ]} />
-        <Snippet code={`<BreadcrumbsNavigation
-  items={[
-    { href: "/", icon: <House />, label: "Home" },
-    { href: "/projects", label: "Projects" },
-    { href: "/projects/42", label: "Details" }, // last item is the current page
-  ]}
-/>`} />
-      </Section>
-
-      <Section name="ActionButtonGroup" title="ActionButtonGroup">
-        <ActionButtonGroup>
-          <Button variant="ghost">Cancel</Button>
-          <Button variant="outline">Save draft</Button>
-          <Button>Publish</Button>
-        </ActionButtonGroup>
-        <Snippet code={`<ActionButtonGroup>
-  <Button variant="ghost">Cancel</Button>
-  <Button>Publish</Button>
-</ActionButtonGroup>`} />
       </Section>
     </>
   )

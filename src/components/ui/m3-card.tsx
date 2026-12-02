@@ -32,11 +32,11 @@ function Card({ className, raised, ...props }: CardProps) {
   )
 }
 
-/** M3 title-large feel, as on m3.material.io: a size up from shadcn, regular weight, so the size carries the hierarchy. */
+/** M3 headline-small: 24px / 32px regular; size="sm" cards use 18px / 24px. The size carries the hierarchy. */
 function CardTitle({ className, ...props }: React.ComponentProps<typeof ShadcnCardTitle>) {
   return (
     <ShadcnCardTitle
-      className={cn("text-xl leading-7 font-normal group-data-[size=sm]/card:text-base", className)}
+      className={cn("text-2xl leading-8 font-normal group-data-[size=sm]/card:text-lg group-data-[size=sm]/card:leading-6", className)}
       {...props}
     />
   )

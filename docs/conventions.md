@@ -8,7 +8,7 @@ Rules for working in the m3 codebase, for people and assistants. The short, alwa
 
 - shadcn-generated files are overwritten by the CLI. Do not hand-edit them. To restyle, use the theme. They are listed in the `cliGenerated` array in `eslint.config.js`.
 - Add a shadcn component with `npx shadcn@latest add <name>`, then add its file name to `cliGenerated`.
-- The 11 hand-built components (Rating, Transfer List, FAB, List, Typography, Backdrop, App Bar, Paper, Bottom Navigation, Speed Dial, Stepper) follow the shadcn conventions: `cva` variants, `data-slot` attributes, Base UI primitives, tokens only. Copy an existing one when adding another.
+- The 12 hand-built components (Rating, Transfer List, FAB, List, Typography, Backdrop, App Bar, Paper, Bottom Navigation, Speed Dial, Stepper, Card with raised: `m3-card`) follow the shadcn conventions: `cva` variants, `data-slot` attributes, Base UI primitives, tokens only. Copy an existing one when adding another.
 - Every file in `src/components/ui` needs a `<Section name="<file name>">` in `src/gallery` showing all variants and states. `npm run check:gallery` enforces it.
 
 ## Radix and Base UI

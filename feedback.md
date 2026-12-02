@@ -18,3 +18,8 @@
 - friction: the direction changed five times (raised token, tonal levels, tile canvas, M3 types); scripted perl edits to check-theme.mjs corrupted a pairs row twice, so I now edit with python and run all checks before committing. A first commit once failed lint; this one was checked first. `npm test` does not exist.
 - friction_pct: 30
 - cost: about $0.55 for this round, including the stopped tile-canvas attempt (about $1.56 for the agent in total; worked out by the coordinator from the subagent log)
+
+### Follow-up: raised Card with an edge highlight in dark (m3-card)
+- task: `Card` with a `raised` prop, in `m3-card.tsx`, replacing `RaisedCard`, `M3Card` and the `--md-surface-raised-0/1/2` tokens.
+- learnings: the dark lift was tried four ways and compared side by side on one temporary `/exp` route: A, a light top edge (`inset` highlight); B, a primary-tinted tone (early M3 surface tint); C, a large soft shadow with a lighter surface; D, M3's neutral containers. Sagar picked A. Our dark surface ramp sits about 0.02 to 0.05 oklch L below M3's own tones (surface 0.17 vs M3 N6 0.188, container-low 0.19 vs N10 0.224, high 0.25 vs N17 0.284), so tonal-only elevation looks flat. To extend a shadcn component and keep upstream updates, wrap it in a hand-built file and re-export its parts instead of editing the CLI file.
+- friction: three worktrees on three ports was rejected; one `/exp` page with one section per agent worked.

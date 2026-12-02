@@ -1,21 +1,35 @@
-import { DisplayAppBarSections } from "./DisplayAppBarSections"
-import { DisplayContainerSections } from "./DisplayContainerSections"
-import { DisplayDataSections } from "./DisplayDataSections"
-import { DisplayListSections } from "./DisplayListSections"
-import { DisplayNavigationSections } from "./DisplayNavigationSections"
-import { DisplayPrimitiveSections } from "./DisplayPrimitiveSections"
-import { DisplayStepperSections } from "./DisplayStepperSections"
+import { AppBarSection, BottomNavigationSection } from "./DisplayAppBarSections"
+import { AccordionSection, CardSection } from "./DisplayContainerSections"
+import { AlertSection, ProgressSection, SkeletonSection, TableSection } from "./DisplayDataSections"
+import { CollapsibleSection, ListSection } from "./DisplayListSections"
+import { BreadcrumbSection, PaginationSection } from "./DisplayNavigationSections"
+import { AvatarSection, BadgeSection, PaperSection, SeparatorSection, TypographySection } from "./DisplayPrimitiveSections"
+import { StepperSection } from "./DisplayStepperSections"
+import { TabsSection } from "./DisplayTabsSections"
 
+/** Display sections in alphabetical order by title (the left index follows the page order). */
 export function DisplaySections() {
   return (
     <>
-      <DisplayPrimitiveSections />
-      <DisplayDataSections />
-      <DisplayContainerSections />
-      <DisplayNavigationSections />
-      <DisplayListSections />
-      <DisplayAppBarSections />
-      <DisplayStepperSections />
+      <AccordionSection />
+      <AlertSection />
+      <AppBarSection />
+      <AvatarSection />
+      <BadgeSection />
+      <BottomNavigationSection />
+      <BreadcrumbSection />
+      <CardSection />
+      <CollapsibleSection />
+      <ListSection />
+      <PaginationSection />
+      <PaperSection />
+      <ProgressSection />
+      <SeparatorSection />
+      <SkeletonSection />
+      <StepperSection />
+      <TableSection />
+      <TabsSection />
+      <TypographySection />
     </>
   )
 }

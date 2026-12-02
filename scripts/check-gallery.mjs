@@ -20,7 +20,8 @@ const targets = [
 let failed = false
 for (const { gallery, label, names: expected } of targets) {
   const src = read(gallery)
-  const missing = expected.filter((n) => !src.includes(`name="${n}"`))
+  // A section covers its `name` and, for shared sections, an `also` name.
+  const missing = expected.filter((n) => !src.includes(`name="${n}"`) && !src.includes(`also="${n}"`))
   if (missing.length) {
     console.error(`Missing from ${gallery}:`, missing.join(', '))
     failed = true

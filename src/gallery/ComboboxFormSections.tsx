@@ -15,7 +15,7 @@ import { Section, Row } from "./Section"
 
 const frameworks = ["React", "Vue", "Svelte", "Solid", "Angular", "Qwik"]
 
-export function ComboboxFormSections() {
+export function ComboboxSection() {
   const [multi, setMulti] = useState<string[]>(["React"])
   return (
     <Section name="combobox" title="Combobox">

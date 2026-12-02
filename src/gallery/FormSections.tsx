@@ -1,29 +1,36 @@
-import { ButtonFormSections } from "./ButtonFormSections"
-import { ComboboxFormSections } from "./ComboboxFormSections"
-import { FabSpeedDialFormSections } from "./FabSpeedDialFormSections"
-import { InputFormSections } from "./InputFormSections"
-import { LabelCheckboxFormSections } from "./LabelCheckboxFormSections"
-import { RadioGroupFormSections } from "./RadioGroupFormSections"
-import { RatingFormSections } from "./RatingFormSections"
-import { SelectFormSections } from "./SelectFormSections"
-import { SliderSwitchFormSections } from "./SliderSwitchFormSections"
-import { ToggleFormSections } from "./ToggleFormSections"
-import { TransferListFormSections } from "./TransferListFormSections"
+import { ButtonSection } from "./ButtonFormSections"
+import { ComboboxSection } from "./ComboboxFormSections"
+import { FabSection, SpeedDialSection } from "./FabSpeedDialFormSections"
+import { InputGroupSection, InputSection, TextareaSection } from "./InputFormSections"
+import { CheckboxSection, LabelSection } from "./LabelCheckboxFormSections"
+import { RadioGroupSection } from "./RadioGroupFormSections"
+import { RatingSection } from "./RatingFormSections"
+import { SelectSection } from "./SelectFormSections"
+import { SliderSection, SwitchSection } from "./SliderSwitchFormSections"
+import { ToggleGroupSection, ToggleSection } from "./ToggleFormSections"
+import { TransferListSection } from "./TransferListFormSections"
 
+/** Input sections in alphabetical order by title (the left index follows the page order). */
 export function FormSections() {
   return (
     <>
-      <ButtonFormSections />
-      <LabelCheckboxFormSections />
-      <RadioGroupFormSections />
-      <SelectFormSections />
-      <SliderSwitchFormSections />
-      <InputFormSections />
-      <ToggleFormSections />
-      <ComboboxFormSections />
-      <RatingFormSections />
-      <TransferListFormSections />
-      <FabSpeedDialFormSections />
+      <ButtonSection />
+      <CheckboxSection />
+      <ComboboxSection />
+      <FabSection />
+      <InputSection />
+      <InputGroupSection />
+      <LabelSection />
+      <RadioGroupSection />
+      <RatingSection />
+      <SelectSection />
+      <SliderSection />
+      <SpeedDialSection />
+      <SwitchSection />
+      <TextareaSection />
+      <ToggleSection />
+      <ToggleGroupSection />
+      <TransferListSection />
     </>
   )
 }

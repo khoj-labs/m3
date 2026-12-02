@@ -3,7 +3,7 @@ import Snippet from "@/boilerplate/gallery/Snippet"
 import { Rating } from "@/components/ui/rating"
 import { Section, Row } from "./Section"
 
-export function RatingFormSections() {
+export function RatingSection() {
   const [rating, setRating] = useState(3)
   return (
     <Section name="rating" title="Rating">
