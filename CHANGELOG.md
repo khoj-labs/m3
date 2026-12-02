@@ -5,7 +5,7 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 ### Added
-- `--md-surface-raised` theme role (`bg-md-surface-raised`) and a `RaisedCard` component: a card that sits lighter than the page in light and dark mode. Re-add `@m3/theme` to get the token.
+- `M3Card`: the three Material 3 card types over `Card` (`elevated`, `filled`, `outlined`), using existing color roles only. `filled` suits dashboard tiles: it contrasts with the page in light (darker) and dark (lighter). `check:theme` now also checks on-surface-variant on `surface-container-low` and `surface-container-highest`.
 
 ## [2.0.0] - 2026-12-01
 ### Breaking

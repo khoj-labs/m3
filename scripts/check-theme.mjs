@@ -22,7 +22,7 @@ const roles = [
   'error', 'on-error', 'error-container', 'on-error-container',
   'surface', 'surface-dim', 'surface-bright',
   'surface-container-lowest', 'surface-container-low', 'surface-container',
-  'surface-container-high', 'surface-container-highest', 'surface-raised',
+  'surface-container-high', 'surface-container-highest',
   'on-surface', 'on-surface-variant', 'outline', 'outline-variant', 'scrim', 'shadow',
 ].map((r) => `--md-${r}`)
 
@@ -53,7 +53,7 @@ const contrastPairs = [
   ['on-surface', 'surface-container-low', 4.5], ['on-surface', 'surface-container', 4.5],
   ['on-surface', 'surface-container-high', 4.5], ['on-surface', 'surface-container-highest', 4.5],
   ['on-surface-variant', 'surface', 4.5], ['on-surface-variant', 'surface-container', 4.5],
-  ['on-surface', 'surface-raised', 4.5], ['on-surface-variant', 'surface-raised', 4.5],
+  ['on-surface-variant', 'surface-container-low', 4.5], ['on-surface-variant', 'surface-container-highest', 4.5],
   ['primary', 'surface', 4.5], // text-primary on the page background
   ['error', 'surface', 4.5], // text-destructive on the page background
   ['outline', 'surface', 3], // input borders (WCAG 1.4.11 non-text contrast)

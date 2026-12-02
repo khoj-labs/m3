@@ -92,13 +92,24 @@ Light and dark values used by the shipped themes: `L` is oklch lightness (0 to 1
 | `--md-surface-container` | L 0.955, C 0.01 | L 0.21, C 0.013 | neutral |
 | `--md-surface-container-high` | L 0.94, C 0.012 | L 0.25, C 0.014 | neutral |
 | `--md-surface-container-highest` | L 0.92, C 0.014 | L 0.28, C 0.015 | neutral |
-| `--md-surface-raised` | alias of `--md-surface-container-lowest` | alias of `--md-surface-container-high` | neutral |
 | `--md-on-surface` | L 0.2, C 0.012 | L 0.92, C 0.01 | neutral |
 | `--md-on-surface-variant` | L 0.45, C 0.02 | L 0.8, C 0.02 | neutral |
 | `--md-outline` | L 0.58, C 0.02 | L 0.62, C 0.02 | neutral |
 | `--md-outline-variant` | L 0.82, C 0.02 | L 0.38, C 0.02 | neutral |
 | `--md-scrim` | `oklch(0 0 0 / 32%)` | `oklch(0 0 0 / 32%)` | - |
 | `--md-shadow` | `oklch(0 0 0 / 18%)` | `oklch(0 0 0 / 50%)` | - |
+
+## Card types (M3Card)
+
+`M3Card` wraps `Card` with the three types from the [M3 card spec](https://m3.material.io/components/cards/overview). It uses existing roles only; nothing to add to a theme.
+
+| `variant` | Surface | Use when |
+| --- | --- | --- |
+| `elevated` (default) | `surface-container-low` + `elevation-1` | A card that should stand slightly off the page, such as a list of content cards. |
+| `filled` | `surface-container-highest`, no shadow | Dashboard tiles. It contrasts with the page in both modes (darker in light, lighter in dark), so tiles read as separate. |
+| `outlined` | `surface` + 1px `outline-variant` | Low-emphasis cards, or a card next to other filled surfaces. |
+
+`check:theme` checks on-surface and on-surface-variant at 4.5:1 on all three surfaces, in light and dark.
 
 ## Gotchas
 
