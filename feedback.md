@@ -11,4 +11,4 @@
 - friction: the order and scope changed three times (rebase, spacing first, no browser); I never rebased or ran `npm ci`. An old Chrome tab from phase 2 was not in my tab group and could not be closed.
 - friction_pct: 25
 - browser check: done by Sagar
-- cost: filled in by the coordinator
+- cost: about $0.43 for this follow-up (about $1.01 for the agent in total; worked out by the coordinator from the subagent log)
