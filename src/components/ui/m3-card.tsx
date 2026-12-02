@@ -1,26 +1,46 @@
-/** The three M3 card types over Card: elevated, filled, outlined. Use when you need a card per the M3 spec. */
+/** shadcn Card plus a typed `raised` prop (1 or 2). Use when you want Card; import it from here, not from ./card. */
 import { cva, type VariantProps } from "class-variance-authority"
-import { Card } from "@/components/ui/card"
+import { Card as ShadcnCard, CardTitle as ShadcnCardTitle } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 
-/** Values from the M3 card spec, existing color roles only. `ring-0` drops Card's own ring. */
-const m3CardVariants = cva("ring-0", {
+/**
+ * Raised levels. Light: a lighter surface and an elevation shadow. Dark: the shadow is invisible on the near-black
+ * page, so `dark:` swaps it for a light top edge (plus a faint halo at 2). `true` is level 1.
+ */
+const cardVariants = cva("", {
   variants: {
-    variant: {
-      elevated: "bg-md-surface-container-low shadow-elevation-1",
-      filled: "bg-md-surface-container-highest shadow-none",
-      outlined: "border border-md-outline-variant bg-md-surface shadow-none",
+    raised: {
+      false: "",
+      true: "bg-md-surface-raised shadow-elevation-1 dark:shadow-raised-1",
+      1: "bg-md-surface-raised shadow-elevation-1 dark:shadow-raised-1",
+      2: "bg-md-surface-raised shadow-elevation-2 dark:shadow-raised-2",
     },
   },
-  defaultVariants: { variant: "elevated" },
+  defaultVariants: { raised: false },
 })
 
-function M3Card({
-  className,
-  variant,
-  ...props
-}: React.ComponentProps<typeof Card> & VariantProps<typeof m3CardVariants>) {
-  return <Card data-slot="m3-card" className={cn(m3CardVariants({ variant }), className)} {...props} />
+type CardProps = React.ComponentProps<typeof ShadcnCard> & VariantProps<typeof cardVariants>
+
+/** shadcn's Card, unchanged unless `raised` is set. Every shadcn Card prop passes through. */
+function Card({ className, raised, ...props }: CardProps) {
+  return (
+    <ShadcnCard
+      data-raised={raised ? (raised === true ? 1 : raised) : undefined}
+      className={cn(cardVariants({ raised }), className)}
+      {...props}
+    />
+  )
 }
 
-export { M3Card, m3CardVariants }
+/** M3 title-large feel, as on m3.material.io: a size up from shadcn, regular weight, so the size carries the hierarchy. */
+function CardTitle({ className, ...props }: React.ComponentProps<typeof ShadcnCardTitle>) {
+  return (
+    <ShadcnCardTitle
+      className={cn("text-xl leading-7 font-normal group-data-[size=sm]/card:text-base", className)}
+      {...props}
+    />
+  )
+}
+
+export { Card, CardTitle, cardVariants, type CardProps }
+export { CardAction, CardContent, CardDescription, CardFooter, CardHeader } from "@/components/ui/card"

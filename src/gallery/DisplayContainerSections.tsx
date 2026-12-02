@@ -3,7 +3,7 @@ import Snippet from "@/boilerplate/gallery/Snippet"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { M3Card } from "@/components/ui/m3-card"
+import { Card as M3Card, CardTitle as M3CardTitle } from "@/components/ui/m3-card"
 import { Section, Row } from "./Section"
 
 export function DisplayContainerSections() {
@@ -65,32 +65,27 @@ export function DisplayContainerSections() {
         </Row>
       </Section>
 
-      <Section name="m3-card" title="M3 card">
-        <Row label="Default Card / elevated / filled / outlined" className="items-start">
-          <Card className="w-64">
-            <CardHeader><CardTitle>Card</CardTitle><CardDescription>shadcn default</CardDescription></CardHeader>
-            <CardContent>Same content.</CardContent>
-          </Card>
-          <M3Card className="w-64">
-            <CardHeader><CardTitle>Elevated</CardTitle><CardDescription>low + shadow</CardDescription></CardHeader>
-            <CardContent>Same content.</CardContent>
+      <Section name="m3-card" title="Card">
+        <Row label="shadcn Card / raised (= 1) / raised={2}. Dark mode lifts with a light top edge, not a shadow." className="items-start">
+          <M3Card className="w-56">
+            <CardHeader><M3CardTitle>Card</M3CardTitle><CardDescription>no raised: plain shadcn Card</CardDescription></CardHeader>
+            <CardContent>Same content, default surface.</CardContent>
           </M3Card>
-          <M3Card variant="filled" className="w-64">
-            <CardHeader><CardTitle>Filled</CardTitle><CardDescription>highest, for tiles</CardDescription></CardHeader>
-            <CardContent>Same content.</CardContent>
+          <M3Card raised className="w-56">
+            <CardHeader><M3CardTitle>raised</M3CardTitle><CardDescription>level 1</CardDescription></CardHeader>
+            <CardContent>Same content, raised surface.</CardContent>
           </M3Card>
-          <M3Card variant="outlined" className="w-64">
-            <CardHeader><CardTitle>Outlined</CardTitle><CardDescription>surface + border</CardDescription></CardHeader>
-            <CardContent>Same content.</CardContent>
+          <M3Card raised={2} className="w-56">
+            <CardHeader><M3CardTitle>raised=&#123;2&#125;</M3CardTitle><CardDescription>level 2</CardDescription></CardHeader>
+            <CardContent>Same content, raised surface.</CardContent>
           </M3Card>
         </Row>
-        <Snippet code={`import { CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { M3Card } from "@/components/ui/m3-card"
+        <Snippet code={`import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/m3-card"
 
-<M3Card variant="filled">
+<Card raised>
   <CardHeader><CardTitle>Revenue</CardTitle></CardHeader>
   <CardContent>Chart goes here.</CardContent>
-</M3Card>`} />
+</Card>`} />
       </Section>
     </>
   )
