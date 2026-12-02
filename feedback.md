@@ -17,4 +17,4 @@
 - learnings: M3's own answer to dashboard tiles is the filled type: container-highest is darker than the page in light and lighter in dark, so no new token is needed. `cn` is tailwind-merge, so `ring-0` replaces Card's `ring-1`; custom shadow classes are not merged, so each variant sets exactly one shadow.
 - friction: the direction changed five times (raised token, tonal levels, tile canvas, M3 types); scripted perl edits to check-theme.mjs corrupted a pairs row twice, so I now edit with python and run all checks before committing. A first commit once failed lint; this one was checked first. `npm test` does not exist.
 - friction_pct: 30
-- cost: filled in by the coordinator
+- cost: about $0.55 for this round, including the stopped tile-canvas attempt (about $1.56 for the agent in total; worked out by the coordinator from the subagent log)
