@@ -75,15 +75,15 @@ export function DisplayContainerSections() {
             <CardContent>Same content, default surface.</CardContent>
           </Card>
           <RaisedCard elevation={0} className="w-64">
-            <CardHeader><CardTitle>Raised 0</CardTitle><CardDescription>bg-md-surface-raised-0</CardDescription></CardHeader>
+            <CardHeader><CardTitle>Raised 0</CardTitle><CardDescription>surface-raised-0</CardDescription></CardHeader>
             <CardContent>Elevation 0: no shadow.</CardContent>
           </RaisedCard>
           <RaisedCard className="w-64">
-            <CardHeader><CardTitle>Raised 1 (default)</CardTitle><CardDescription>bg-md-surface-raised-1</CardDescription></CardHeader>
+            <CardHeader><CardTitle>Raised 1</CardTitle><CardDescription>surface-raised-1</CardDescription></CardHeader>
             <CardContent>Elevation 1.</CardContent>
           </RaisedCard>
           <RaisedCard elevation={2} className="w-64">
-            <CardHeader><CardTitle>Raised 2</CardTitle><CardDescription>bg-md-surface-raised-2</CardDescription></CardHeader>
+            <CardHeader><CardTitle>Raised 2</CardTitle><CardDescription>surface-raised-2</CardDescription></CardHeader>
             <CardContent>Elevation 2: lighter again in dark.</CardContent>
           </RaisedCard>
         </Row>
