@@ -5,7 +5,7 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 ### Added
-- `--md-surface-raised` theme role (`bg-md-surface-raised`) and a `RaisedCard` component: a card that sits lighter than the page in light and dark mode. Re-add `@m3/theme` to get the token.
+- `--md-surface-raised-0`, `-1` and `-2` theme roles (tonal elevation: in dark each level is a lighter container step; in light all are white) and a `RaisedCard` component whose `elevation` sets both surface and shadow. `bg-md-surface-raised` is kept as an alias of level 1. Re-add `@m3/theme` to get the tokens.
 
 ## [2.0.0] - 2026-12-01
 ### Breaking

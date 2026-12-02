@@ -3,13 +3,13 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Card } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 
-/** Raised surface from the `--md-surface-raised` token; the shadow carries the lift in light mode. */
-const raisedCardVariants = cva("bg-md-surface-raised", {
+/** Tonal elevation: each level sets a surface token (lighter per level in dark) and a shadow (the lift in light). */
+const raisedCardVariants = cva("", {
   variants: {
     elevation: {
-      0: "shadow-none",
-      1: "shadow-elevation-1",
-      2: "shadow-elevation-2",
+      0: "bg-md-surface-raised-0 shadow-none",
+      1: "bg-md-surface-raised-1 shadow-elevation-1",
+      2: "bg-md-surface-raised-2 shadow-elevation-2",
     },
   },
   defaultVariants: { elevation: 1 },

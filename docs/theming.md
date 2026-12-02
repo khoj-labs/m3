@@ -92,7 +92,9 @@ Light and dark values used by the shipped themes: `L` is oklch lightness (0 to 1
 | `--md-surface-container` | L 0.955, C 0.01 | L 0.21, C 0.013 | neutral |
 | `--md-surface-container-high` | L 0.94, C 0.012 | L 0.25, C 0.014 | neutral |
 | `--md-surface-container-highest` | L 0.92, C 0.014 | L 0.28, C 0.015 | neutral |
-| `--md-surface-raised` | alias of `--md-surface-container-lowest` | alias of `--md-surface-container-high` | neutral |
+| `--md-surface-raised-0` | alias of `--md-surface-container-lowest` | alias of `--md-surface-container-low` | neutral |
+| `--md-surface-raised-1` | alias of `--md-surface-container-lowest` | alias of `--md-surface-container-high` | neutral |
+| `--md-surface-raised-2` | alias of `--md-surface-container-lowest` | alias of `--md-surface-container-highest` | neutral |
 | `--md-on-surface` | L 0.2, C 0.012 | L 0.92, C 0.01 | neutral |
 | `--md-on-surface-variant` | L 0.45, C 0.02 | L 0.8, C 0.02 | neutral |
 | `--md-outline` | L 0.58, C 0.02 | L 0.62, C 0.02 | neutral |

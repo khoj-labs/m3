@@ -66,7 +66,7 @@ export function DisplayContainerSections() {
       </Section>
 
       <Section name="raised-card" title="Raised card">
-        <Row label="Default card / raised card (lighter than the page, with elevation-1)" className="items-start">
+        <Row label="Default card / raised 0 / 1 / 2 (each level lighter in dark)" className="items-start">
           <Card className="w-64">
             <CardHeader>
               <CardTitle>Default card</CardTitle>
@@ -74,16 +74,17 @@ export function DisplayContainerSections() {
             </CardHeader>
             <CardContent>Same content, default surface.</CardContent>
           </Card>
-          <RaisedCard className="w-64">
-            <CardHeader>
-              <CardTitle>Raised card</CardTitle>
-              <CardDescription>bg-md-surface-raised</CardDescription>
-            </CardHeader>
-            <CardContent>Same content, raised surface.</CardContent>
-          </RaisedCard>
           <RaisedCard elevation={0} className="w-64">
-            <CardHeader><CardTitle>No shadow</CardTitle></CardHeader>
-            <CardContent>elevation 0.</CardContent>
+            <CardHeader><CardTitle>Raised 0</CardTitle><CardDescription>bg-md-surface-raised-0</CardDescription></CardHeader>
+            <CardContent>Elevation 0: no shadow.</CardContent>
+          </RaisedCard>
+          <RaisedCard className="w-64">
+            <CardHeader><CardTitle>Raised 1 (default)</CardTitle><CardDescription>bg-md-surface-raised-1</CardDescription></CardHeader>
+            <CardContent>Elevation 1.</CardContent>
+          </RaisedCard>
+          <RaisedCard elevation={2} className="w-64">
+            <CardHeader><CardTitle>Raised 2</CardTitle><CardDescription>bg-md-surface-raised-2</CardDescription></CardHeader>
+            <CardContent>Elevation 2: lighter again in dark.</CardContent>
           </RaisedCard>
         </Row>
         <Snippet code={`import { CardContent, CardHeader, CardTitle } from "@/components/ui/card"

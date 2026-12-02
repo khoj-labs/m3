@@ -5,3 +5,10 @@
 - friction: the missing branch; macOS sed has no `1s` in-place form (used perl); I could not switch the browser to light mode, so light was not seen.
 - friction_pct: 10
 - cost: about $0.58 (Sonnet, both phases: 1.02M cache-read, 139k cache-write, 13k output tokens; worked out by the coordinator from the subagent log)
+
+### Follow-up: tonal elevation and gallery spacing
+- learnings: a role that is an alias in the light block (`--md-surface-raised: var(--md-surface-raised-1)`) follows the dark override of level 1 with no dark entry. A perl substitution matched the wrong line in check-theme.mjs and broke a pairs row; always re-read after a scripted edit. Spacing was committed first, in its own commit, as Sagar asked.
+- friction: the order and scope changed three times (rebase, spacing first, no browser); I never rebased or ran `npm ci`. An old Chrome tab from phase 2 was not in my tab group and could not be closed.
+- friction_pct: 25
+- browser check: done by Sagar
+- cost: filled in by the coordinator
