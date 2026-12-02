@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/select"
 import { Section, Row } from "./Section"
 
-export function SelectFormSections() {
+export function SelectSection() {
   return (
     <Section name="select" title="Select">
       <Row label="Default / small / with groups / disabled / invalid">

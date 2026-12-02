@@ -2,7 +2,7 @@ import Snippet from "@/boilerplate/gallery/Snippet"
 import { TransferList } from "@/components/ui/transfer-list"
 import { Section, Row } from "./Section"
 
-export function TransferListFormSections() {
+export function TransferListSection() {
   return (
     <Section name="transfer-list" title="Transfer List">
       <Row label="Interactive (with a disabled item)">

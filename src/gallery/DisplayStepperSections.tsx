@@ -10,7 +10,7 @@ const steps = [
   { label: "Review", content: "Check everything and submit." },
 ]
 
-export function DisplayStepperSections() {
+export function StepperSection() {
   const [step, setStep] = useState(1)
   return (
     <Section name="stepper" title="Stepper">

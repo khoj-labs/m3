@@ -2,7 +2,7 @@ import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Section, Row } from "./Section"
 
-export function RadioGroupFormSections() {
+export function RadioGroupSection() {
   return (
     <Section name="radio-group" title="Radio Group">
       <Row label="Vertical / horizontal / disabled item / invalid">

@@ -58,6 +58,7 @@ Colors in `oklch()`, `#hex` and `rgb()` are checked. Other formats (for example 
 | Shape | `--shape-xs`, `--shape-sm`, `--shape-md`, `--shape-lg`, `--shape-xl`, `--shape-full` | Border radii. `--shape-full` makes pills. |
 | Motion | `--motion-easing-standard`, `--motion-easing-emphasized`, `--motion-easing-accelerate`, `--motion-duration-short`, `--motion-duration-medium`, `--motion-duration-long`, `--motion-stagger` | Used by every transition; `--motion-stagger` is the delay between items that animate in sequence (Speed Dial). |
 | Elevation | `--elevation-0` ... `--elevation-3` | Box shadows built from `--md-shadow`. |
+| Raised card shadows | `--raised-shadow-1`, `--raised-shadow-2` | Dark block only. Light edges for raised cards in dark mode; used as `dark:shadow-raised-1` and `dark:shadow-raised-2`. |
 | Layout | `--layout-appbar-height`, `--layout-sidebar-width`, `--layout-sidebar-width-collapsed` | App shell sizes. |
 | Color roles | `--md-*` (table below) | The full M3 role set. Defined for light in `:root` and for dark in the media block. |
 | shadcn mapping | `--background`, `--foreground`, `--card`, `--primary`, `--border`, `--ring`, `--chart-1` ... `--sidebar-*` | Derived from the `--md-*` roles. Do not edit these to recolor. |
@@ -96,8 +97,18 @@ Light and dark values used by the shipped themes: `L` is oklch lightness (0 to 1
 | `--md-on-surface-variant` | L 0.45, C 0.02 | L 0.8, C 0.02 | neutral |
 | `--md-outline` | L 0.58, C 0.02 | L 0.62, C 0.02 | neutral |
 | `--md-outline-variant` | L 0.82, C 0.02 | L 0.38, C 0.02 | neutral |
+| `--md-surface-raised` | alias of `--md-surface-container-lowest` | alias of `--md-surface-container-high` | neutral |
 | `--md-scrim` | `oklch(0 0 0 / 32%)` | `oklch(0 0 0 / 32%)` | - |
 | `--md-shadow` | `oklch(0 0 0 / 18%)` | `oklch(0 0 0 / 50%)` | - |
+
+## Raised cards
+
+`Card` from `@/components/ui/m3-card` is shadcn's Card with a `raised` prop: `raised` or `raised={1}` for level 1, `raised={2}` for level 2. Without it, the card is the plain shadcn Card.
+
+- Light: the card uses `--md-surface-raised` (the lowest container) and an elevation shadow.
+- Dark: the card uses `--md-surface-raised` (one container step up from the page) and a light edge from `--raised-shadow-1` or `--raised-shadow-2`.
+
+**Why dark mode uses an edge highlight.** The dark page is near black (surface L 0.17), so a black shadow cannot be seen. Dark raised cards get a light top edge instead. Level 2 adds a faint 1px outline. Do not add a dark shadow for raised cards.
 
 ## Gotchas
 

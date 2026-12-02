@@ -5,6 +5,11 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-02
+### Added
+- `@m3/m3-card`: `Card` with a `raised` prop (`raised` or `raised={1}` for level 1, `raised={2}` for level 2) and `CardTitle` at M3 headline-small. It wraps shadcn's Card without editing it, so shadcn updates still flow in. Dark mode shows the raise with a light edge instead of a shadow.
+- Tokens for raised cards: `--md-surface-raised` (light: container-lowest, dark: container-high) and the dark-only `--raised-shadow-1` and `--raised-shadow-2`. Apps that already have `@m3/theme` must add it again to get them.
+
 ## [2.0.0] - 2026-12-01
 ### Breaking
 - The package is renamed from `m3` to `m3-web`.

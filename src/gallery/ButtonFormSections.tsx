@@ -2,7 +2,7 @@ import { DownloadIcon, Loader2Icon, PlusIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Section, Row } from "./Section"
 
-export function ButtonFormSections() {
+export function ButtonSection() {
   return (
     <Section name="button" title="Button">
       <Row label="Variants">

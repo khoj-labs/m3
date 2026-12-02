@@ -34,6 +34,8 @@
   --shadow-elevation-1: var(--elevation-1);
   --shadow-elevation-2: var(--elevation-2);
   --shadow-elevation-3: var(--elevation-3);
+  --shadow-raised-1: var(--raised-shadow-1); /* dark-only, used as dark:shadow-raised-1 */
+  --shadow-raised-2: var(--raised-shadow-2); /* dark-only, used as dark:shadow-raised-2 */
 
   /* shadcn color tokens */
   --color-background: var(--background);
@@ -93,6 +95,7 @@
   --color-md-surface-container: var(--md-surface-container);
   --color-md-surface-container-high: var(--md-surface-container-high);
   --color-md-surface-container-highest: var(--md-surface-container-highest);
+  --color-md-surface-raised: var(--md-surface-raised);
   --color-md-on-surface: var(--md-on-surface);
   --color-md-on-surface-variant: var(--md-on-surface-variant);
   --color-md-outline: var(--md-outline);
