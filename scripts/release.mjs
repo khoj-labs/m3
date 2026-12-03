@@ -27,7 +27,7 @@ const unreleased = /## \[Unreleased\]\n([\s\S]*?)(?=\n## \[|$)/.exec(log)
 if (!unreleased) fail('CHANGELOG.md has no "## [Unreleased]" section')
 const notes = unreleased[1].trim()
 if (!notes && !log.includes(`## [${next}]`)) fail(`CHANGELOG.md has no entries for ${next}; add them under [Unreleased]`)
-const today = new Date().toISOString().slice(0, 10)
+const today = new Date().toLocaleDateString('en-CA') // local date as YYYY-MM-DD
 const updated = notes
   ? log.replace(unreleased[0], `## [Unreleased]\n\n## [${next}] - ${today}\n${notes}\n`)
   : log
