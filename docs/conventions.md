@@ -66,6 +66,10 @@ m3 is a shadcn registry. `scripts/build-registry.mjs` generates it; nothing abou
 - `typescript` in `package.json` is an alias for the TS 6 API (typescript-eslint needs it); `@typescript/native` provides the TS 7 `tsc`. Do not "fix" this.
 - ESLint is pinned to v9 because `eslint-plugin-react` does not support v10.
 
+## Releasing
+
+Add entries under `## [Unreleased]` in `CHANGELOG.md` as you work. To release: `npm run release -- patch` (or `minor`, `major`, or an exact version; add `--dry-run` to preview). It needs a clean tree, moves the entries under the new version, bumps `package.json` and the lockfile, runs `check:registry`, commits `Release x.y.z` and tags `vx.y.z`. It does not push; `.githooks/pre-push` refuses a push whose `package.json` version has no tag.
+
 ## Common tasks
 
 - **New theme:** follow [theming.md](theming.md) ("Create a theme"), then `npm run check:theme -- src/themes/<name>.css`. It appears in the gallery's "Preview" section automatically.

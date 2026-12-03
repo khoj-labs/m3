@@ -4,6 +4,8 @@ All notable changes to m3-web are documented here.
 This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
+### Added
+- `npm run release -- <patch|minor|major|x.y.z>`: bumps the version, moves `[Unreleased]` in this file under it, commits and tags (never pushes). `--dry-run` shows the result first. The pre-push hook's "Run: pnpm release" now points at something real.
 
 ## [2.1.0] - 2026-12-04
 ### Added
