@@ -5,6 +5,11 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-04
+### Added
+- `create-m3-app.sh`: one command creates a shadcn Vite app and installs `@m3/all` into `src/m3-web`, with the aliases set. Served at `https://m3.khojlabs.com/create-m3-app.sh`.
+- Issue template "Request from a product" for what product teams and their agents file against m3-web (`UI-RULES.md` rule 4).
+
 ## [2.0.0] - 2026-12-04
 ### Breaking
 - Everything m3 installs lands in one folder, `src/m3-web/`: `ui/`, `boilerplate/`, `lib/utils.ts` and `UI-RULES.md`. Products set `components.json` aliases `ui` to `@/m3-web/ui` and `utils` to `@/m3-web/lib/utils`. The folder is read-only for products; `UI-RULES.md` says so and how to upgrade.

@@ -13,6 +13,8 @@ Material Design 3 components for React. [m3.khojlabs.com](https://m3.khojlabs.co
 
 ## Use m3 in your own app
 
+**Quick start:** `curl -fsSL https://m3.khojlabs.com/create-m3-app.sh | sh -s my-app` creates the app and does steps 1 to 3 below. To read the script first, open [create-m3-app.sh](https://m3.khojlabs.com/create-m3-app.sh).
+
 m3 is a shadcn registry: the shadcn CLI copies its files into your app, and running the same command again pulls fixes.
 
 1. **Create an app** (skip if you already have a shadcn app on Base UI):

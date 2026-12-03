@@ -15,7 +15,7 @@ Moving a file out of `src/m3-web/` is a decision to fork it. Do not do that to g
 1. **Never edit, add or delete an m3-owned file.** Not a color, not a prop, not a typo, not "just this once"; not a new file in `src/m3-web/`, not a removed one. The next sync overwrites your change, and the product is then different from every other product. The only exception is a sync (below).
 2. **Build on top instead.** Compose m3 components in product code (outside `src/m3-web/`), pass `className` and props, wrap them in your own component. Product-specific UI lives in the product's own folders.
 3. **Never hard-code colors, radii, fonts, easing or durations** in product code. Use the m3 tokens (`bg-md-primary-container`, `text-md-on-surface`, `rounded-xl`, `shadow-elevation-2`, `ease-emphasized`).
-4. **If m3 is missing something or is wrong, do not patch it here. Open an issue** on https://github.com/khoj-labs/m3-web (`gh issue create --repo khoj-labs/m3-web`): what you need, where it matters in the product (describe it; do not paste product code or secrets), and what you did instead. Use the product's own code as a stopgap, never an edit to an m3 file.
+4. **If m3 is missing something or is wrong, do not patch it here. Open an issue** on https://github.com/khoj-labs/m3-web (`gh issue create --repo khoj-labs/m3-web`): use the headings "What is needed or wrong", "Where it matters" (describe it; do not paste product code or secrets), "What the product did instead" and "m3-web release in use". Use the product's own code as a stopgap, never an edit to an m3 file.
 
 ## Upgrading m3-web
 
