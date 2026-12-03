@@ -21,6 +21,19 @@ const ALL = 'all'
 const UI = 'src/components/ui'
 const BOILERPLATE = ['common', 'config', 'layouts', 'pages', 'utils'].map((d) => `src/boilerplate/${d}`)
 const PEER = new Set(['react', 'react-dom'])
+// Everything m3 installs lands under this folder in the consumer's project. UI components follow the consumer's
+// components.json aliases (ui -> @/m3-web/ui, utils -> @/m3-web/lib/utils); the rest is placed by `target`.
+const OWNED = 'src/m3-web'
+// m3's sources import `@/components/ui/...`, `@/lib/utils` and `@/boilerplate/...`; in a consumer all three live in
+// the m3-owned folder. The shadcn CLI does not rewrite these, so the built items do.
+const REWRITES = [
+  ['@/components/ui/', '@/m3-web/ui/'],
+  ['@/lib/utils', '@/m3-web/lib/utils'],
+  ['@/boilerplate/', '@/m3-web/boilerplate/'],
+]
+// `cn`, shipped as m3's own file: the consumer's src/lib/utils.ts is theirs and may not exist.
+const UTILS = { name: 'm3-utils', path: 'src/lib/utils.ts', target: `~/${OWNED}/lib/utils.ts` }
+const RULES = { name: 'ui-rules', path: 'docs/UI-RULES.md', target: `~/${OWNED}/UI-RULES.md` }
 
 // shadcn's own components; installed from the consumer's style, never shipped by m3.
 const eslintSrc = readFileSync('eslint.config.js', 'utf8')
@@ -131,7 +144,7 @@ function sourceItem(name, { files, ui, lib }) {
     const src = readFileSync(file, 'utf8')
     for (const [, spec] of src.matchAll(/^(?:import|export)\s[^'"]*?from\s+["']([^"']+)["']/gm)) {
       const shadcn = spec.startsWith('@/components/ui/') && cliGenerated.has(spec.split('/').pop())
-      if (spec === '@/lib/utils') registryDependencies.add('utils')
+      if (spec === '@/lib/utils') registryDependencies.add(`${BASE}/${UTILS.name}.json`)
       else if (shadcn) registryDependencies.add(spec.split('/').pop())
       else if (spec.startsWith('@/') || spec.startsWith('.')) {
         const own = localItem(spec, file)
@@ -141,8 +154,9 @@ function sourceItem(name, { files, ui, lib }) {
     }
     for (const [, key] of src.matchAll(/import\.meta\.env\.(VITE_\w+)/g)) envVars[key] = envExample[key] ?? ''
   }
-  // Boilerplate keeps its folder so its @/boilerplate/... imports resolve in the consumer's project too.
-  const entry = (file) => (ui ? { path: file, type: 'registry:ui' } : { path: file, type: 'registry:file', target: `~/${file}` })
+  // Boilerplate lands in the m3-owned folder; rewriteImports() points its @/boilerplate/... imports there.
+  const entry = (file) =>
+    ui ? { path: file, type: 'registry:ui' } : { path: file, type: 'registry:file', target: `~/${OWNED}/${file.replace('src/', '')}` }
   return {
     name,
     type: ui ? 'registry:ui' : lib ? 'registry:lib' : 'registry:component',
@@ -154,6 +168,22 @@ function sourceItem(name, { files, ui, lib }) {
 }
 
 const sourceItems = [...items].sort(([a], [b]) => a.localeCompare(b)).map(([n, i]) => sourceItem(n, i))
+// The rules for agents and people working in a product that uses m3. Not a component: no gallery section or example.
+const utilsItem = {
+  name: UTILS.name,
+  type: 'registry:lib',
+  title: 'cn',
+  description: 'The cn class-name helper that every m3 component imports.',
+  dependencies: ['cn'],
+  files: [{ path: UTILS.path, type: 'registry:file', target: UTILS.target }],
+}
+const rulesItem = {
+  name: RULES.name,
+  type: 'registry:file',
+  title: 'UI rules',
+  description: 'Rules for working in a product that uses m3: what is read-only, and how to upgrade.',
+  files: [{ path: RULES.path, type: 'registry:file', target: RULES.target }],
+}
 const registry = {
   $schema: 'https://ui.shadcn.com/schema/registry.json',
   name: 'm3',
@@ -167,8 +197,10 @@ const registry = {
       type: 'registry:theme',
       title: 'Everything in m3',
       description: 'The theme, every m3 component and the whole boilerplate.',
-      registryDependencies: [`${BASE}/${THEME}.json`, ...sourceItems.map((i) => `${BASE}/${i.name}.json`)],
+      registryDependencies: [`${BASE}/${THEME}.json`, ...[rulesItem, utilsItem, ...sourceItems].map((i) => `${BASE}/${i.name}.json`)],
     },
+    rulesItem,
+    utilsItem,
     ...sourceItems,
   ],
 }
@@ -188,4 +220,18 @@ if (CHECK) {
   writeFileSync('public/llms-full.txt', docs.llmsFull)
   writeFileSync('public/catalog.json', docs.catalog)
   execFileSync('npx', ['shadcn', 'build'], { stdio: 'inherit' })
+  rewriteImports()
+}
+
+function rewriteImports() {
+  for (const f of readdirSync('public/r').filter((n) => n.endsWith('.json'))) {
+    const file = `public/r/${f}`
+    const item = JSON.parse(readFileSync(file, 'utf8'))
+    let changed = false
+    for (const x of item.files ?? []) {
+      const next = REWRITES.reduce((c, [from, to]) => c?.replaceAll(from, to), x.content)
+      if (next !== x.content) { x.content = next; changed = true }
+    }
+    if (changed) writeFileSync(file, `${JSON.stringify(item, null, 2)}\n`)
+  }
 }

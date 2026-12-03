@@ -19,8 +19,9 @@ m3 is a shadcn registry: the shadcn CLI copies its files into your app, and runn
    ```sh
    npx shadcn create -t vite -b base -p nova -n my-app
    ```
-2. **Add the registry** to `components.json`:
+2. **Add the registry** to `components.json`, and point the `ui` and `utils` aliases into m3's folder so everything installs there:
    ```json
+   "aliases": { "ui": "@/m3-web/ui", "utils": "@/m3-web/lib/utils" },
    "registries": { "@m3": "https://m3.khojlabs.com/r/{name}.json" }
    ```
 3. **Install everything** (theme, components and boilerplate):
@@ -31,9 +32,9 @@ m3 is a shadcn registry: the shadcn CLI copies its files into your app, and runn
    ```sh
    npx shadcn add @m3/theme @m3/fab @m3/http @m3/app-shell
    ```
-4. **Get updates** by running the same `add` again. The CLI asks before overwriting files you changed; add `--diff` to see the changes first (`npx shadcn add @m3/http --diff`).
+4. **Get updates** by running `npx shadcn add @m3/all --overwrite` on a clean branch. `src/m3-web/UI-RULES.md` has the full upgrade steps.
 
-The files are yours to edit. Each item brings what it needs: `@m3/http` brings the logger, cache and error codes; `@m3/app-shell` brings the header, side nav and `react-router-dom`. Dark mode uses the `.dark` class, so your theme toggle keeps working. The gallery is not installed; it lives at [m3.khojlabs.com/gallery](https://m3.khojlabs.com/gallery).
+Everything lands in `src/m3-web/`, which is read-only for the product: build on top of it, don't edit it (see `src/m3-web/UI-RULES.md`). Each item brings what it needs: `@m3/http` brings the logger, cache and error codes; `@m3/app-shell` brings the header, side nav and `react-router-dom`. Dark mode uses the `.dark` class, so your theme toggle keeps working. The gallery is not installed; it lives at [m3.khojlabs.com/gallery](https://m3.khojlabs.com/gallery).
 
 **Using an AI assistant?** Point it at [`https://m3.khojlabs.com/llms.txt`](https://m3.khojlabs.com/llms.txt), an index with one use-when line per item, or at [`llms-full.txt`](https://m3.khojlabs.com/llms-full.txt), which adds each item's exports, props and an example.
 
