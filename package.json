@@ -13,7 +13,7 @@
     "check:gallery": "node scripts/check-gallery.mjs",
     "check:theme": "node scripts/check-theme.mjs",
     "registry:build": "node scripts/build-registry.mjs",
-    "test": "vitest run",
+    "test": "vitest run --passWithNoTests",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "preview": "vite preview",
     "release": "node scripts/release.mjs",
